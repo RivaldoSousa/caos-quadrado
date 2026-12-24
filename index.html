@@ -55,10 +55,10 @@ body.touch #hint{display:none}
 </div>
 <div id="start"><div>
   <h1>CAOS<br>QUADRADO</h1>
-  <p>Uma cidade de blocos sem lei, com praia, mar e lojas. Roube carros, pedale, entre nos prédios, fuja da polícia e cumpra as missões.</p>
+  <p>Uma cidade de blocos sem lei, com praia e mar. Roube carros, pedale, entre nos prÃ©dios, fuja da polÃ­cia e cumpra as missÃµes.</p>
   <p id="keys"><kbd>W A S D</kbd> andar e dirigir Â· <kbd>Mouse</kbd> olhar Â· <kbd>Clique</kbd> ou <kbd>F</kbd> atacar<br>
   <kbd>E</kbd> entrar/sair de carro, bike e moto Â· <kbd>Q</kbd> ou <kbd>1 2 3</kbd> trocar arma<br>
-  <kbd>R</kbd> soltar pipa na praia Â· <kbd>EspaÃ§o</kbd> pular, freio de mÃ£o e puxar a pipa<br>
+  <kbd>R</kbd> soltar pipa na praia · <kbd>C</kbd> paraquedas · <kbd>Espaço</kbd> pular/freio/pipa<br>
   <kbd>Shift</kbd> correr Â· <kbd>Esc</kbd> soltar o mouse</p>
   <button id="play">JOGAR</button>
   <p id="err" style="color:var(--red)"></p>
@@ -132,9 +132,17 @@ function updBirds(dt){for(const a of animals){a.t+=dt;a.ph+=dt*6;
  if(d>.3){a.x+=dx/d*Math.min(d,2.5*dt);a.z+=dz/d*Math.min(d,2.5*dt);a.g.rotation.y=Math.atan2(dx,dz)}
  a.g.position.set(a.x,0,a.z);const l=a.g.children;l[0].position.y=.45+Math.sin(a.ph)*.03}
 }
-for(let i=0;i<6;i++)makeDog(rnd(-80,80),rnd(-80,120));
+for(let i=0;i<4;i++)makeDog(rnd(-92,92),rnd(-92,156));
+const CHURCH=[72,72];
 for(const [bx,bz] of BL)for(const ox of [-9,9])for(const oz of [-9,9]){
  const cx=bx+ox,cz=bz+oz;if(PARK.some(p=>p[0]===cx&&p[1]===cz)||SHOPS.some(s=>s.x===bx&&s.z===bz))continue;
+ if(bx===72&&bz===72){
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){const x=bx-5+i*2,z=bz-5+j*2,edge=i===0||i===5||j===0||j===5;
+   if(edge)for(let y=0;y<5;y++){if(i===0&&j>=2&&j<=3&&y<2)continue;addV(x,y,z,0xf0ead6,y===3&&(i+j)%2===1)}
+   addV(x,5,z,0x8b6f47,false)}
+  for(let y=0;y<8;y++)addV(bx+5,y,bz-5,0xf0ead6,false);
+  B(scene,.5,3,.5,0xffd23a,bx+5,18,bz-5);B(scene,2,.5,.5,0xffd23a,bx+5,19,bz-5);
+  continue}
  const h=3+(R()*5|0),col=pick(PAL);
  for(let i=0;i<6;i++)for(let j=0;j<6;j++){const x=cx-5+i*2,z=cz-5+j*2,edge=i%5===0||j%5===0;
   if(edge)for(let y=0;y<h;y++){if((i===0||i===5)&&j>=2&&j<=3&&y<2)continue;
@@ -206,15 +214,20 @@ function spawnTraffic(){const f=nodeAt(R()*3|0,R()*3|0),t=pick(neighbors(f)),dx=
  route(makeCar(x,z,Math.atan2(dx,dz),'traffic'),f,t);return true}
 
 const peds=[];
+const MEMES=['SÓ NO BRASIL','TÁ SE ENTREGANDO','R4+Z','CALMA, CALMA','DEU RUIM','É HOJE','VAI VAI VAI','MÃE, CHEGA','TÁ RINDO DE QUÊ?','NÃO ABRE BOCA'];
+let memeT=rnd(25,50);
 function makePed(cop,shirt){
  const [bx,bz]=pick(BL),corn=[[-16.5,-16.5],[16.5,-16.5],[16.5,16.5],[-16.5,16.5]].map(p=>({x:bx+p[0],z:bz+p[1]}));
  const i=R()*4|0,j=(i+1)%4,k=R();
- const g=cop?human(shirt||0x22408f,0x111a33,undefined,0x0c1a4a):human(shirt||pick(CARC),pick([0x33415c,0x5a4632,0x222222,0x6b705c]));
+ const crazy=!cop&&R()<.3;
+ const col=crazy?pick([0xff2fd0,0x7fff00,0xffff00,0xff6600,0x00e5ff,0x9d00ff]):(cop?0x22408f:pick(CARC));
+ const g=cop?human(col,0x111a33,undefined,0x0c1a4a):human(col,pick([0x33415c,0x5a4632,0x222222,0x6b705c]));
+ if(crazy)g.scale.setScalar(rnd(1.1,1.45));
  const p={g,cop,x:corn[i].x+(corn[j].x-corn[i].x)*k,z:corn[i].z+(corn[j].z-corn[i].z)*k,corn,wp:j,dir:1,ph:R()*9,panic:0,dead:0,hp:cop?60:20,shot:rnd(1,2),vx:0,vy:0,vz:0,y:0,fx:0,fz:0};
  peds.push(p);return p}
 
 /* ---------- jogador ---------- */
-const P={g:human(0xffc531,0x2b59c3,0xf1c7a0,0xb3261e),x:-24,z:0,y:0,vy:0,a:Math.PI/2,hp:100,car:null,ph:0,cool:0,weapon:0,ammo:[Infinity,60,6],money:0,dead:0};
+const P={g:human(0xffc531,0x2b59c3,0xf1c7a0,0xb3261e),x:-24,z:0,y:0,vy:0,a:Math.PI/2,hp:100,car:null,chute:0,ph:0,cool:0,weapon:0,ammo:[Infinity,60,6],money:0,dead:0};
 const GRAV=26;
 const W=['Soco','Pistola','Bazuca'];
 let heat=0,hidden=0,mi=0,mcount=0,mtime=0,msgT=0,running=false,yaw=Math.PI/2,pitch=.35,lookT=0,shake=0;
@@ -381,7 +394,7 @@ function updKite(dt){if(!kite.on)return;kite.t+=dt;
 /* ---------- controles ---------- */
 const K={},joy={x:0,y:0};let firing=false;
 addEventListener('keydown',e=>{if(!running)return;if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();K[e.code]=true;if(e.repeat)return;
- if(e.code==='KeyE'||e.code==='Enter')use();if(e.code==='KeyF')fire();if(e.code==='KeyQ')swap();if(/^Digit[123]$/.test(e.code))swap(+e.code[5]-1);if(e.code==='KeyR')kiteGo()});
+ if(e.code==='KeyE'||e.code==='Enter')use();if(e.code==='KeyF')fire();if(e.code==='KeyQ')swap();if(/^Digit[123]$/.test(e.code))swap(+e.code[5]-1);if(e.code==='KeyR')kiteGo();if(e.code==='KeyC')P.chute=1});
 addEventListener('keyup',e=>K[e.code]=false);
 addEventListener('blur',()=>{for(const k in K)K[k]=false;firing=false});
 const look=(dx,dy)=>{yaw-=dx*.005;pitch=clamp(pitch+dy*.004,.05,1.2);lookT=1.5};
@@ -419,11 +432,14 @@ function updPlayer(dt){
  const sp=((K.ShiftLeft||K.ShiftRight||Math.hypot(joy.x,joy.y)>.95)?10:6)*(inWater(P.x,P.z)?.55:1)*(P.z>100&&P.z<160?.8:1);
  let mx=Math.sin(yaw)*i.f-Math.cos(yaw)*i.s,mz=Math.cos(yaw)*i.f+Math.sin(yaw)*i.s;const l=Math.hypot(mx,mz);
  if(l>.1){if(l>1){mx/=l;mz/=l}moveCircle(P,mx*sp*dt,mz*sp*dt,.4,P.y);P.a=Math.atan2(mx,mz);P.ph+=dt*sp*1.8}
- if(K.Space&&P.y<=floorY(P)&&!kite.on)P.vy=9.5;
+ if(K.Space&&!P.chute)P.vy=9.5;
  P.vy-=GRAV*dt;P.y+=P.vy*dt;
+ if(P.chute)P.vy=Math.max(P.vy,-4);
  const floor=floorY(P);
- if(P.y<=floor){P.y=floor;P.vy=0}
- P.g.position.set(P.x,P.y,P.z);P.g.rotation.y=P.a;swing(P.g,P.ph,l>.1?.8:0);
+ if(P.y<=floor){P.y=floor;P.vy=0;P.chute=0}
+ if(!P.car)for(const c of cars){if(c.dead)continue;const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz);if(d<2&&d>.01){P.x+=dx/d*(2-d);P.z+=dz/d*(2-d)}}
+ const chute=B(P.g,2.4,.2,2.4,0xff4d5a,0,3.2,0);chute.visible=false;
+ P.g.position.set(P.x,P.y,P.z);P.g.rotation.y=P.a;swing(P.g,P.ph,l>.1?.8:0);chute.visible=!!P.chute;
  if(P.punch>0)P.g.userData.l[3].rotation.x=-1.6;if(P.weapon)P.g.userData.l[3].rotation.x=-1.5;
 }
 
@@ -553,7 +569,8 @@ function hud(dt){
 
 startM();
 let last=performance.now();
-function step(dt){updPlayer(dt);updCars(dt);updPeds(dt);updBirds(dt);police(dt);updFx(dt);updKite(dt);missions(dt);dayNight(dt)}
+function step(dt){updPlayer(dt);updCars(dt);updPeds(dt);updBirds(dt);police(dt);updFx(dt);updKite(dt);missions(dt);dayNight(dt);
+ memeT-=dt;if(memeT<=0){memeT=rnd(25,55);if(!P.dead)msg(pick(MEMES),2);beep(rnd(400,900),.08)}}
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
  if(running)step(dt);else{yaw+=dt*.15}
  updCam(dt);hud(dt);renderer.render(scene,cam)}
