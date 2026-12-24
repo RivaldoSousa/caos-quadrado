@@ -395,7 +395,7 @@ function updKite(dt){if(!kite.on)return;kite.t+=dt;
 const K={},joy={x:0,y:0};let firing=false;
 addEventListener('keydown',e=>{if(!running)return;if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();K[e.code]=true;if(e.repeat)return;
  if(e.code==='KeyE'||e.code==='Enter')use();if(e.code==='KeyF')fire();if(e.code==='KeyQ')swap();if(/^Digit[123]$/.test(e.code))swap(+e.code[5]-1);if(e.code==='KeyR')kiteGo();if(e.code==='KeyC')P.chute=1});
-addEventListener('keyup',e=>K[e.code]=false);
+addEventListener('keyup',e=>{K[e.code]=false;if(e.code==='KeyC')P.chute=0});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;firing=false});
 const look=(dx,dy)=>{yaw-=dx*.005;pitch=clamp(pitch+dy*.004,.05,1.2);lookT=1.5};
 const cv=renderer.domElement;let drag=null;
@@ -420,7 +420,10 @@ $('play').onclick=()=>{audio();running=true;$('start').hidden=true;$('play').blu
 
 /* ---------- atualizaÃ§Ã£o ---------- */
 const axis=()=>({f:clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-joy.y,-1,1),s:clamp((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,-1,1)});
-function moveCircle(o,dx,dz,r,y){if(!blocked(o.x+dx,o.z,r,y))o.x+=dx;if(!blocked(o.x,o.z+dz,r,y))o.z+=dz}
+function moveCircle(o,dx,dz,r,y){
+if(!blocked(o.x+dx,o.z,r,y))o.x+=dx;
+if(!blocked(o.x,o.z+dz,r,y))o.z+=dz;
+}
 const floorY=o=>{let floor=0;for(let h=Math.floor(o.y/2+.5);h>0;h--)if(solidAt(o.x,h*2-1,o.z)){floor=h*2;break}return floor};
 
 function updPlayer(dt){
@@ -439,7 +442,7 @@ function updPlayer(dt){
  if(P.y<=floor){P.y=floor;P.vy=0;P.chute=0}
  if(!P.car)for(const c of cars){if(c.dead)continue;const dx=P.x-c.x,dz=P.z-c.z,d=Math.hypot(dx,dz);if(d<2&&d>.01){P.x+=dx/d*(2-d);P.z+=dz/d*(2-d)}}
  const chute=B(P.g,2.4,.2,2.4,0xff4d5a,0,3.2,0);chute.visible=false;
- P.g.position.set(P.x,P.y,P.z);P.g.rotation.y=P.a;swing(P.g,P.ph,l>.1?.8:0);chute.visible=!!P.chute;
+P.g.position.set(P.x,P.y,P.z);P.g.rotation.y=P.a;swing(P.g,P.ph,l>.1?.8:0);chute.visible=!!P.chute;
  if(P.punch>0)P.g.userData.l[3].rotation.x=-1.6;if(P.weapon)P.g.userData.l[3].rotation.x=-1.5;
 }
 
