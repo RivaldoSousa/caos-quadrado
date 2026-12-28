@@ -2,13 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caos Quadrado">
+<meta name="theme-color" content="#10131c">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Caos Quadrado</title>
 <meta name="description" content="Jogo 3D em blocos no navegador: cidade brasileira de 10 quarteirões com lojas, igreja, praia, prédios com escada, paraquedas, bichos e memes.">
 <style>
 :root{color-scheme:dark;--ink:#10131c;--panel:rgba(16,19,28,.78);--fg:#fff7e6;--gold:#ffc531;--red:#ff4d5a;--green:#5ee07a;
 --f:"Pixelify Sans",ui-monospace,monospace}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--fg);font-family:var(--f);user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{position:fixed;inset:0;width:100%;height:100%;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--fg);font-family:var(--f);user-select:none;-webkit-user-select:none;touch-action:none}
 [hidden]{display:none!important}
 #game{position:fixed;inset:0}
 canvas{display:block}
@@ -35,10 +43,6 @@ button{font-family:var(--f);cursor:pointer}
 .t{position:fixed;width:62px;height:62px;border:3px solid #000;background:var(--panel);color:var(--fg);font-size:13px;padding:0;touch-action:none;z-index:5}
 #joy{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:120px;height:120px;border:3px solid #000;background:#ffffff22;z-index:5;touch-action:none}
 #knob{position:absolute;left:37px;top:37px;width:40px;height:40px;background:var(--gold);border:3px solid #000}
-body.touch #touch{display:block}
-body.touch #map{bottom:auto;top:calc(200px + env(safe-area-inset-top,0px));width:100px;height:100px}
-body.touch #hint{bottom:250px;font-size:13px}
-@media (max-height:480px){body.touch #map{top:calc(10px + env(safe-area-inset-top,0px));left:calc(50% - 60px);width:90px;height:90px}body.touch #hint{bottom:18px}}
 #guns{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;z-index:5}
 #guns b{display:flex;flex-direction:column;align-items:center;min-width:74px;background:var(--panel);border:3px solid #000;padding:4px 6px;font-size:14px;font-weight:400;cursor:pointer;color:#cfd3dc}
 #guns b.on{background:var(--gold);color:#10131c}
@@ -52,9 +56,33 @@ body.touch #hint{bottom:250px;font-size:13px}
 #mlist button.cur{background:var(--gold);color:#10131c}#mlist button.ok{background:#1d5a33}
 #mclose{background:var(--green);color:#08240f;margin-top:14px;font-size:20px;padding:8px 24px}
 #ver{opacity:.7;font-size:13px!important}
-body.touch #guns{bottom:auto;top:calc(150px + env(safe-area-inset-top,0px));left:auto;right:10px;transform:none}
-body.touch #guns b{min-width:44px;font-size:11px}body.touch #guns span{font-size:13px}
-@media (max-height:480px){body.touch #guns{top:auto;bottom:10px;right:auto;left:150px}}
+body.touch{--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--t:env(safe-area-inset-top,0px)}
+body.touch #touch{display:block}
+body.touch.wait #touch{display:none}
+body.touch #guns,body.touch #weap{display:none}
+.t{border-radius:50%;width:64px;height:64px;font-size:12px;line-height:1.05;-webkit-user-select:none;transition:transform .06s}
+.t.off{display:none}.t.down{transform:scale(.9);background:var(--gold);color:#10131c}
+.t.hot{background:var(--green);color:#08240f}
+.t[data-k=fire]{width:84px;height:84px;font-size:14px;background:rgba(179,38,30,.82);right:calc(14px + var(--r));bottom:calc(92px + var(--b))}
+.t[data-k=jump]{width:70px;height:70px;right:calc(14px + var(--r));bottom:calc(14px + var(--b))}
+.t[data-k=chute],.t[data-k=kite]{right:calc(94px + var(--r));bottom:calc(14px + var(--b))}
+.t[data-k=trick]{right:calc(108px + var(--r));bottom:calc(88px + var(--b))}
+.t[data-k=use]{right:calc(108px + var(--r));bottom:calc(160px + var(--b))}
+.t[data-k=weapon]{border-radius:0;width:84px;height:44px;right:calc(14px + var(--r));bottom:calc(184px + var(--b))}
+#joy{border-radius:50%;pointer-events:none}#knob{border-radius:50%}
+body.touch #mission{font-size:12px;padding:5px 8px;max-width:min(250px,calc(100vw - 182px))}body.touch #mission b{font-size:14px}
+body.touch #stats{min-width:104px;padding:4px 8px}body.touch #money,body.touch #stars{font-size:16px;letter-spacing:0}body.touch #clock{font-size:12px}body.touch #spd{font-size:11px;max-width:122px}
+body.touch #map{bottom:auto;top:calc(118px + var(--t));width:92px;height:92px}
+body.touch #hint{bottom:calc(262px + var(--b));font-size:12px;max-width:70vw}
+body.touch #msg{top:30%;font-size:clamp(18px,5vw,30px)}
+@media (max-height:480px){
+ body.touch #map{top:calc(8px + var(--t));left:50%;transform:translateX(-50%);width:78px;height:78px}
+ body.touch #mission{max-width:min(240px,34vw)}body.touch #hint{bottom:calc(10px + var(--b));max-width:calc(100vw - 400px)}body.touch #msg{top:27%}
+ body.touch #stats{line-height:1.05}body.touch #hp{height:7px}
+ #start p{line-height:1.35;font-size:13px;margin:8px 0}h1{font-size:34px}h1 br{display:none}#play{font-size:22px;padding:6px 36px}#ver{display:none}}
+@media (max-width:350px){body.touch #map{top:calc(146px + var(--t))}}
+@media (max-height:345px){body.touch #money,body.touch #stars{display:inline-block;font-size:13px;margin-left:6px}body.touch #hp{margin:1px 0}.t[data-k=weapon]{height:38px}}
+@media (max-width:480px) and (min-height:481px){#start{padding:10px}#start p{font-size:13px;line-height:1.4;margin:9px 0}h1{font-size:40px}#play{padding:8px 34px;font-size:24px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
 </head>
@@ -70,23 +98,23 @@ body.touch #guns b{min-width:44px;font-size:11px}body.touch #guns span{font-size
 <div id="menu" hidden><div><h2>Missões</h2><div id="mlist"></div><button id="mclose">Voltar ao jogo</button></div></div>
 <div id="touch">
   <div id="joy"><div id="knob"></div></div>
-  <button class="t" data-k="fire" style="right:18px;bottom:90px">ATIRAR</button>
-  <button class="t" data-k="use" style="right:92px;bottom:56px">USAR<br>CARRO</button>
-  <button class="t" data-k="jump" style="right:18px;bottom:18px">PULAR<br>FREIO</button>
-  <button class="t" data-k="weapon" style="right:18px;bottom:162px">ARMA</button>
-  <button class="t" data-k="chute" style="right:92px;bottom:128px">PARA-<br>QUEDAS</button>
-  <button class="t" data-k="kite" style="right:166px;bottom:18px">PIPA</button>
-  <button class="t" data-k="trick" style="right:166px;bottom:92px">GRAU<br>TURBO</button>
+  <button class="t" data-k="fire"></button>
+  <button class="t" data-k="use"></button>
+  <button class="t" data-k="jump"></button>
+  <button class="t" data-k="weapon"></button>
+  <button class="t" data-k="chute"></button>
+  <button class="t" data-k="kite"></button>
+  <button class="t" data-k="trick"></button>
 </div>
 <div id="start"><div>
-  <h1>CAOS<br>QUADRADO</h1>
+  <h1>CAOS <br>QUADRADO</h1>
   <p>Dez quarteirões de blocos, praia, lojas, igreja e muita gente esquisita. Roube carros, suba os prédios pela escada, pule de paraquedas, fuja da polícia e cumpra as missões.</p>
   <p id="keys"><kbd>W A S D</kbd> andar e dirigir · <kbd>Mouse</kbd> mirar · <kbd>Clique</kbd> ou <kbd>F</kbd> atirar<br>
   <kbd>1 2 3</kbd>, <kbd>Q</kbd> ou <kbd>roda do mouse</kbd> trocar de arma · <kbd>E</kbd> veículos e compras<br>
   <kbd>Shift</kbd> correr / dar grau na moto e na bike · <kbd>Espaço</kbd> pular, frear, drift<br>
   <kbd>C</kbd> paraquedas, mergulhar, descer · <kbd>Shift</kbd> no ar é turbo · <kbd>R</kbd> pipa na praia · <kbd>M</kbd> escolher missão · <kbd>Esc</kbd> soltar o mouse</p>
   <button id="play">JOGAR</button>
-  <p id="ver">Versão 3.1 · 20 missões · há segredos no galpão da praia, no prédio mais alto, no mar e no parque à noite</p>
+  <p id="ver">Versão 3.2 · 20 missões · há segredos no galpão da praia, no prédio mais alto, no mar e no parque à noite</p>
   <p id="err" style="color:var(--red)"></p>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -111,7 +139,6 @@ try{renderer=new T.WebGLRenderer({antialias:false})}catch(e){$('err').textConten
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);$('game').appendChild(renderer.domElement);
 const scene=new T.Scene();scene.background=new T.Color(0x86c5f0);scene.fog=new T.Fog(0x86c5f0,90,250);
 const cam=new T.PerspectiveCamera(65,innerWidth/innerHeight,.2,620);
-addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
 const sun=new T.DirectionalLight(0xfff0d0,.55);scene.add(sun);
 const hemi=new T.HemisphereLight(0xffffff,0x6b5a48,.85);scene.add(hemi);
 
@@ -373,7 +400,9 @@ function dayNight(dt){const h0=hour;hour+=dt*24/DAYLEN;if(hour>=24){hour-=24;day
  if(h0<18.5&&hour>=18.5){msg('BOA NOITE, GRUPO!',2.5);bell()}}
 const beamMat=new T.MeshBasicMaterial({color:0xfff2b8,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide});
 
-const isTouch=matchMedia('(pointer:coarse)').matches;let menuOpen=false;
+const isTouch=matchMedia('(pointer:coarse)').matches||/iPhone|iPad|iPod|Android/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform);
+/* troca nomes de teclas pelos botões da tela */
+const tt=t=>!isTouch?t:t.replace('aperte E (ou USAR)','toque ENTRAR').replace(/^E: pegar/,'ENTRAR: pegar').replace(/^E: /,'COMPRAR: ').replace(/aperte E/g,'toque ENTRAR').replace(/APERTE E/g,'TOQUE ENTRAR').replace('com C.','com o botão PARAQUEDAS.').replace('Mergulhe com C','Mergulhe com o botão').replace(/aperte R|Aperte R/g,'toque PIPA').replace(/aperte C/g,'toque PARAQUEDAS').replace('APERTE C: PARAQUEDAS!','ABRA O PARAQUEDAS!').replace('(tecla 3)','(botão da arma)').replace('curva + ESPAÇO','curva + botão DRIFT').replace('segure ESPAÇO para sair','segure DRIFT para sair').replace('CURVA + ESPAÇO','CURVA + DRIFT').replace(/segure SHIFT|Segure SHIFT/g,'segure GRAU').replace('SHIFT: dar grau','Segure GRAU para empinar').replace('no SHIFT','em GRAU').replace('Puxe com ESPAÇO ou PULAR','Puxe com PUXAR').replace('com ESPAÇO e','com o botão PUXAR e').replace(/ESPAÇO SOBE, C DESCE/,'SOBE E DESCE NOS BOTÕES').replace(/ESPAÇO sobe · C desce · mouse ou A\/D viram · SHIFT turbo · E ejeta/,'Alavanca vira · arraste a tela para mirar').replace(/ESPAÇO sobe · C mergulha/,'SUBIR e MERGULHAR nos botões').replace('SEGURE W','ALAVANCA PRA FRENTE').replace('Segure W','Alavanca para a frente').replace('Clique:','ATIRAR:').replace('Use as teclas de andar para planar','Use a alavanca para planar');let menuOpen=false;
 /* ---------- gente caricata ---------- */
 const SKIN=[0xf1c7a0,0xc68b62,0x8d5a3b];
 /* o: shirt,pants,skin,hair,head (tamanho),belly,arm (grossura),extra (caixas no corpo) */
@@ -559,7 +588,7 @@ const parts=[],PMAX=420,partM=new T.InstancedMesh(boxG,lam({color:0xffffff}),PMA
 function burst(x,y,z,col,n,spd,size=.35){for(let i=0;i<n&&parts.length<PMAX;i++)parts.push({x,y,z,col,size,fl:Math.max(groundY(x,z)+.1,waterY(x,z)-.3),vx:rnd(-spd,spd),vy:rnd(1,spd*1.4),vz:rnd(-spd,spd),t:rnd(.6,1.6)})}
 const rockets=[],tracers=[];
 function tracer(a,b,col){const l=new T.Line(new T.BufferGeometry().setFromPoints([a,b]),new T.LineBasicMaterial({color:col}));scene.add(l);tracers.push({l,t:.08})}
-function msg(t,d=2.5){$('msg').textContent=t;msgT=d}
+function msg(t,d=2.5){$('msg').textContent=tt(t);msgT=d}
 function splash(x,z,n=10,s=4){const w=waterY(x,z);if(w<-90)return;burst(x,w+.1,z,0xdff2ff,n,s,.24);boom(.3,1800,clamp(n/40,.05,.5))}
 const crime=n=>{heat=Math.min(5,heat+n);hidden=0},stars=()=>Math.floor(heat+.001);
 function smash(b){wipe(b);burst(b.x,b.y,b.z,b.col,b.glass?10:5,4,.22);boom(.25,b.glass?5000:900,.35)}
@@ -677,7 +706,7 @@ function startM(){const m=mid();mcount=0;stage=0;setMark({garagem:GAR,sumico:HID
 function complete(){P.money+=MS[mi][3];msg('MISSÃO CUMPRIDA +$'+MS[mi][3],3);[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*130));done.add(mi);
  let n=mi+1;while(n<MS.length&&done.has(n))n++;if(n>=MS.length){n=0;while(done.has(n))n++}mi=n;startM()}
 /* menu: escolher qualquer missão */
-function menu(o){menuOpen=o;$('menu').hidden=!o;firing=false;for(const k in K)K[k]=false;if(!o)return;if(document.exitPointerLock)document.exitPointerLock();
+function menu(o){if(o&&!running)return;menuOpen=o;releaseAll();$('menu').hidden=!o;firing=false;for(const k in K)K[k]=false;if(!o)return;if(document.exitPointerLock)document.exitPointerLock();
  $('mlist').replaceChildren(...MS.map((m,i)=>{const b=document.createElement('button');b.className=i===mi?'cur':done.has(i)?'ok':'';b.textContent=`${done.has(i)?'✓':i+1} ${m[1]} · $${m[3]}`;b.onclick=()=>{mi=i;startM();menu(false)};return b}))}
 let lastM='';
 function missions(dt){const m=mid(),c=P.car;
@@ -709,7 +738,7 @@ function missions(dt){const m=mid(),c=P.car;
  else if(m==='et'){if(night>.5){if(!c&&dist(P,{x:-160,z:30})<4){msg('É VERDADE ESSE BILETE!',2);complete()}}else hour=19.6}
  else if(m==='final'){if(heat>=4.99||stage){stage=1;if(!P.dead)rt-=dt;heat=Math.max(heat,4.5);if(rt<=0){heat=0;complete()}}}
  const q=MS[mi],k=mid(),ex=k==='demo'?` (${mcount}/3)`:k==='tanque'?` (${mcount}/5)`:k==='tesouro'?` (${mcount}/4)`:k==='pacotes'?` (${mcount}/5, ${Math.ceil(mtime)}s)`:k==='pipa'?` (${Math.floor(kite.hold)}/25 s)`:k==='corrida'?` (${ri}/${RACE.length}, ${Math.ceil(rt)}s)`:k==='pega'?` (pegadas: ${tagged}/3, ${Math.ceil(tagT)}s)`:k==='grau'?` (recorde: ${P.grau.toFixed(1)}/4 s)`:k==='cachorro'?` (${Math.floor(P.chaseT)}/12 s)`:k==='drift'?` (${Math.floor(P.driftP+P.driftS)}/3000)`:k==='jato'?` (${ri}/5)`:(k==='lanche'||k==='final')&&stage?` (${Math.ceil(rt)}s)`:'';
- const h=q?`<b>${mi+1}/${MS.length} ${q[1]}</b>${q[2]}${ex}<br><small>${isTouch?'Toque aqui':'M'}: escolher missão · ${done.size} feitas</small>`:'<b>Cidade dominada</b>Todas as 20 missões cumpridas. Modo livre: faça o caos!';if(h!==lastM)$('mission').innerHTML=lastM=h}
+ const h=q?`<b>${mi+1}/${MS.length} ${q[1]}</b>${tt(q[2])}${ex}<br><small>${isTouch?'Toque aqui':'M'}: escolher missão · ${done.size} feitas</small>`:'<b>Cidade dominada</b>Todas as 20 missões cumpridas. Modo livre: faça o caos!';if(h!==lastM)$('mission').innerHTML=lastM=h}
 const loot=[[-36,-16],[36,12],[108,30],[-108,-20],[0,-9],[-72,75.5],[170,9],[-60,100],[100,108]].map(([x,z],i)=>{const m=bake([[.9,.9,.9,i%2?0xff9f1c:0xff4d5a],[.92,.25,.25,0xffffff],[.25,.25,.92,0xffffff],[.25,.92,.25,0xffffff]]);m.position.set(x,.8,z);return{x,z,heal:i%2===0,t:0,m}});
 
 /* ---------- pipa ---------- */
@@ -738,20 +767,56 @@ const look=(dx,dy)=>{yaw-=dx*.005;pitch=clamp(pitch+dy*.004,-.5,1.3);lookT=1.5};
 const cv=renderer.domElement;let drag=null;
 cv.addEventListener('pointerdown',e=>{if(!running)return;
  if(e.pointerType==='mouse'){firing=true;fire();if(document.pointerLockElement===cv)return;try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(_){}}
+ if(e.pointerType!=='mouse'){if(isTouch&&jid===null&&e.clientX<innerWidth*.45&&e.clientY>innerHeight*.28){jstart(e);return}if(drag)return}
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:0,mouse:e.pointerType==='mouse'}});
 addEventListener('pointermove',e=>{if(document.pointerLockElement===cv){look(e.movementX,e.movementY);return}
- if(drag&&e.pointerId===drag.id){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);look(dx,dy);drag.x=e.clientX;drag.y=e.clientY}});
-const up=e=>{if(e.pointerType==='mouse')firing=false;if(drag&&e.pointerId===drag.id){drag=null}};
+ if(e.pointerId===jid){jmove(e);return}
+ if(drag&&e.pointerId===drag.id){const q=drag.mouse?1:1.35,dx=(e.clientX-drag.x)*q,dy=(e.clientY-drag.y)*q;drag.moved+=Math.abs(dx)+Math.abs(dy);look(dx,dy);drag.x=e.clientX;drag.y=e.clientY}});
+const up=e=>{if(e.pointerType==='mouse')firing=false;if(e.pointerId===jid)jend();if(drag&&e.pointerId===drag.id){drag=null}};
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
-if(matchMedia('(pointer:coarse)').matches){document.body.classList.add('touch');$('keys').textContent='Alavanca à esquerda para andar e dirigir. Arraste a tela para olhar. Botões à direita para atirar, usar carros e lojas, pular, abrir o paraquedas e soltar pipa.'}
-const jb=$('joy');let jid=null;
-function jmove(e){const r=jb.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/45,y=(e.clientY-r.top-r.height/2)/45;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy.x=x;joy.y=y;$('knob').style.transform=`translate(${x*36}px,${y*36}px)`}
-jb.addEventListener('pointerdown',e=>{jid=e.pointerId;jb.setPointerCapture(jid);jmove(e)});jb.addEventListener('pointermove',e=>{if(e.pointerId===jid)jmove(e)});
-const jend=()=>{jid=null;joy.x=joy.y=0;$('knob').style.transform=''};jb.addEventListener('pointerup',jend);jb.addEventListener('pointercancel',jend);
-for(const b of document.querySelectorAll('.t')){const k=b.dataset.k;
- b.addEventListener('pointerdown',e=>{e.preventDefault();if(k==='fire'){firing=true;fire()}else if(k==='use')use();else if(k==='weapon')swap();else if(k==='kite')kiteGo();else if(k==='chute'){K.KeyC=true;chute()}else if(k==='trick')K.Trick=true;else K.Space=true});
- const off=()=>{if(k==='fire')firing=false;if(k==='jump')K.Space=false;if(k==='chute')K.KeyC=false;if(k==='trick')K.Trick=false};for(const n of ['pointerup','pointercancel','pointerleave'])b.addEventListener(n,off)}
-$('play').onclick=()=>{audio();running=true;yaw=PI/2;$('start').hidden=true;$('play').blur();msg('BEM-VINDO À CIDADE',2)};
+if(isTouch){document.body.classList.add('touch','wait');$('keys').innerHTML='Polegar esquerdo: alavanca em qualquer ponto da metade esquerda. Empurre até o fim para correr.<br>Polegar direito: arraste para olhar e mirar; os botões mudam conforme você anda, dirige, nada ou voa.<br>Funciona em pé, mas deitado é melhor.'+(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone?'<br>Tela cheia no iPhone: Compartilhar → Adicionar à Tela de Início.':'')}
+/* alavanca flutuante: nasce onde o polegar encosta */
+const jb=$('joy');let jid=null,jx=0,jy=0;
+function jstart(e){jid=e.pointerId;jx=e.clientX;jy=e.clientY;jb.style.left=clamp(jx-60,4,innerWidth-124)+'px';jb.style.top=clamp(jy-60,4,innerHeight-124)+'px';jb.style.bottom='auto';jmove(e)}
+function jmove(e){let x=(e.clientX-jx)/46,y=(e.clientY-jy)/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}$('knob').style.transform=`translate(${x*38}px,${y*38}px)`;const z=v=>Math.abs(v)<.12?0:v;joy.x=z(x);joy.y=z(y)}
+function jend(){jid=null;joy.x=joy.y=0;$('knob').style.transform='';jb.style.left=jb.style.top=jb.style.bottom=''}
+/* botões: cada dedo é independente; arrastar em ATIRAR também mira */
+const TB={},hold={jump:'Space',chute:'KeyC',trick:'Trick'};
+for(const b of document.querySelectorAll('.t')){const k=b.dataset.k,q=TB[k]={b,on:false,label:null,id:null};let lx=0,ly=0;
+ q.off=()=>{if(!q.on)return;q.on=false;q.id=null;b.classList.remove('down');if(k==='fire')firing=false;if(hold[k])K[hold[k]]=false};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!running||menuOpen)return;q.on=true;q.id=e.pointerId;lx=e.clientX;ly=e.clientY;b.classList.add('down');if(hold[k])K[hold[k]]=true;
+  if(k==='fire'){firing=true;fire()}else if(k==='use')use();else if(k==='weapon')swap();else if(k==='kite')kiteGo();else if(k==='chute'&&!P.car&&!P.swim)chute()});
+ b.addEventListener('pointermove',e=>{if(k==='fire'&&e.pointerId===q.id){look((e.clientX-lx)*1.3,(e.clientY-ly)*1.3);lx=e.clientX;ly=e.clientY}});
+ for(const n of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,e=>{if(e.pointerId===q.id)q.off()})}
+function releaseAll(){for(const k in TB)TB[k].off();if(jid!==null)jend();drag=null;firing=false;for(const k in K)K[k]=false}
+function btn(k,label,hot){const q=TB[k];if(q.label===label+(hot?'!':''))return;q.label=label+(hot?'!':'');q.b.classList.toggle('off',!label);q.b.classList.toggle('hot',!!hot);if(label)q.b.innerHTML=label;else q.off()}
+/* mostra só o que serve agora */
+function touchUI(){const c=P.car,f=c&&isAir(c),up=f&&c.y>floorAt(c.x,c.z,1,c.y)+1,w=W[P.weapon].toUpperCase();
+ btn('fire',P.dead?'':c&&c.kind==='tank'?'CANHÃO':f?'MÍSSIL':P.weapon?'ATIRAR':'SOCO');
+ btn('weapon',P.dead||c&&guns(c)?'':w+'<br>'+(P.weapon?P.ammo[P.weapon]:'∞'));
+ btn('jump',P.dead?'':f||P.swim?'SOBE':c?(c.drift?'DRIFT':'FREIO'):kite.on?'PUXAR':'PULAR',c&&c.drift);
+ const air=!c&&!P.ground&&!P.swim&&!P.dead,high=air&&P.y-floorAt(P.x,P.z,.3,P.y)>2;
+ btn('chute',f?'DESCE':P.swim?'MERGU-<br>LHAR':P.chute?'SOLTAR':high?'PARA-<br>QUEDAS':'',high&&!P.chute);
+ btn('trick',f?'TURBO':c&&isTwo(c)?'GRAU':'',c&&isTwo(c)&&c.wh>.4);
+ const nc=!c&&!P.dead&&nearCar(),n=!c&&!P.dead&&nearCounter();
+ btn('use',c?(up?'EJETAR':'SAIR'):nc&&nc.sale?'LEVAR':nc?'ENTRAR':n&&n.k!=='dealer'?'COM-<br>PRAR':'',!c);
+ btn('kite',!c&&!P.dead&&P.ground&&!kite.on&&P.z>SAND&&P.z<SEA+4?'PIPA':'')}
+if(isTouch){
+ /* Safari: sem zoom, sem rolagem elástica, sem menu de toque longo */
+ const free=e=>e.target.closest&&e.target.closest('#menu,#start');
+ document.addEventListener('touchmove',e=>{if(!free(e)&&e.cancelable)e.preventDefault()},{passive:false});
+ for(const n of ['gesturestart','gesturechange','dblclick','selectstart'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+ document.addEventListener('touchend',e=>{if(!free(e)&&e.cancelable)e.preventDefault();if(AC&&AC.state!=='running')AC.resume()},{passive:false})}
+document.addEventListener('visibilitychange',()=>{releaseAll();last=performance.now();if(AC){if(document.hidden)AC.suspend();else AC.resume()}});
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());
+/* tamanho real da tela, girar o aparelho e campo de visão em pé */
+function fit(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?82:isTouch?70:65;cam.updateProjectionMatrix()}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>{releaseAll();for(const t of [100,400,900])setTimeout(fit,t)});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
+/* resolução adaptável: baixa se os quadros atrasam, sobe se sobra */
+let pr=Math.min(devicePixelRatio,1.5),slow=0,fast=0,frames=0;
+function tune(ms){if(++frames<40||ms>200)return;if(ms>24){slow++;fast=0}else{if(ms<18.5)fast++;slow=Math.max(0,slow-.5)}
+ if(slow>30&&pr>.7){pr=Math.max(.7,pr-.2);slow=fast=0;renderer.setPixelRatio(pr)}else if(fast>900&&pr<Math.min(devicePixelRatio,1.5)){pr=Math.min(devicePixelRatio,1.5,pr+.1);fast=0;renderer.setPixelRatio(pr)}}
+$('play').onclick=()=>{audio();running=true;yaw=PI/2;document.body.classList.remove('wait');if(isTouch){try{const f=document.documentElement;if(f.requestFullscreen&&!/iPhone|iPad/.test(navigator.userAgent))f.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}}$('start').hidden=true;$('play').blur();msg('BEM-VINDO À CIDADE',2)};
 
 /* ---------- atualização ---------- */
 const axis=()=>({f:clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-joy.y,-1,1),s:clamp((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,-1,1)});
@@ -980,8 +1045,7 @@ function hud(dt){const s=.95,X=v=>80+(v-P.x)*s,Z=v=>80+(v-P.z)*s,dot=(o,c,w=4)=>
  let h='';if(running&&c&&!P.dead)h=c.kind==='heli'?(c.auto?'DESVIANDO DO PRÉDIO · ':'')+'ESPAÇO sobe · C desce · mouse ou A/D viram · SHIFT turbo · E ejeta':c.kind==='jato'?(c.y<3&&c.v<25?'Segure W: ele decola sozinho':(c.auto?'DESVIANDO DO PRÉDIO · ':'')+'ESPAÇO sobe · C desce · mouse ou A/D viram · SHIFT turbo · E ejeta'):isTwo(c)?(c.wh>.05?(c.wh>1?'SOLTE!':c.wh<.45?'SEGURE!':'NO PONTO: dê toques no SHIFT'):Math.abs(c.v)>3&&P.grau<3?'SHIFT: dar grau':''):c.drift&&P.driftP<800?'Acelere, vire e segure ESPAÇO para sair de lado':c.kind==='tank'&&c.v<1?'Clique: canhão · passe por cima dos carros e das paredes':'';
  if(running&&!c&&!P.dead){if(P.swim)h='ESPAÇO sobe · C mergulha';const n=nearCounter(),q=nearCar(),r=insideOf();if(q&&(!n||n.k==='dealer'))h=q.sale?`E: ${q.sale.brand} por $${q.sale.price}${P.money<q.sale.price?' (sem saldo: levar é roubo)':''}`:'E: pegar o veículo';else if(n)h=SHOPT[n.k];
   else if(P.swim);else if(P.chute)h='Use as teclas de andar para planar';else if(r&&P.ground&&P.y>=r.h-.1)h='Pule da beirada e aperte C para abrir o paraquedas';else if(r&&P.ground)h='Escada amarela: sobe até o terraço'}
- if(isTouch)h=h.replace(/ESPAÇO/g,'PULAR').replace(/SHIFT/g,'GRAU').replace(/· C /,'· PARAQUEDAS ').replace(/com o clique|Clique/,'ATIRAR');
- if(isTouch)h=h.replace(/^E:/,'USAR:').replace('aperte E','toque USAR').replace('aperte C','toque PARAQUEDAS');
+ h=tt(h);if(isTouch)touchUI();
  $('hint').hidden=!h;if(h)$('hint').textContent=h;
  if(msgT>0){msgT-=dt;if(msgT<=0)$('msg').textContent=''}
  if(eng){engG.gain.value=c&&c.kind!=='bicicleta'?.025:0;if(c){const b={moto:70,jetski:80,jato:110,tank:30}[c.kind]||45;if(c.kind!=='heli')eng.frequency.value=b+Math.abs(c.v)*(c.kind==='jato'?4:6)}}}
@@ -990,9 +1054,9 @@ startM();let last=performance.now();
 function step(dt){updPlayer(dt);updCars(dt);updPeds(dt);updAnimals(dt);police(dt);updFx(dt);updBub(dt);updKite(dt);missions(dt);dayNight(dt);
  memeT-=dt;if(memeT<=0){memeT=rnd(25,50);if(!P.dead&&msgT<=0){msg(pick(MEMES),2);beep(rnd(400,900),.08)}}}
 function frame(dt){if(running&&!menuOpen)step(dt);else if(running){}else{yaw+=dt*.15;dayNight(0)}updCam(dt);hud(dt);renderer.render(scene,cam)}
-function loop(now){if(!window.__stop)requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;frame(dt)}
+function loop(now){if(!window.__stop)requestAnimationFrame(loop);if(running)tune(now-last);const dt=clamp((now-last)/1000,0,.05);last=now;frame(dt)}
 updPlayer(0);requestAnimationFrame(loop);
-window.__game={P,K,kite,lookBy:look,lt:()=>lookT,cars,peds,animals,roofs,BLOCKS,block,vox,step,frame,use,fire,chute,explode,hit,floorAt,obb,carHit,local,moveC,renderer,cam,scene,start(){running=true},setHour(h){hour=h},look(y,p){yaw=y;pitch=p},get mi(){return mi},set mi(v){mi=v;startM()},get heat(){return heat},set heat(v){heat=v},get night(){return night},get day(){return day},aimPoint,swap,depth,waterY,groundY,MS,rockets,menu,get weaponMesh(){return GUN[P.weapon]},tagOf:()=>tagger};
+window.__game={get yaw(){return yaw},TB,joy,get pr(){return pr},tune,P,K,kite,lookBy:look,lt:()=>lookT,cars,peds,animals,roofs,BLOCKS,block,vox,step,frame,use,fire,chute,explode,hit,floorAt,obb,carHit,local,moveC,renderer,cam,scene,start(){running=true},setHour(h){hour=h},look(y,p){yaw=y;pitch=p},get mi(){return mi},set mi(v){mi=v;startM()},get heat(){return heat},set heat(v){heat=v},get night(){return night},get day(){return day},aimPoint,swap,depth,waterY,groundY,MS,rockets,menu,get weaponMesh(){return GUN[P.weapon]},tagOf:()=>tagger};
 })();
 </script>
 </body>
