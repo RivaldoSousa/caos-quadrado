@@ -1,0 +1,17 @@
+ if(p.hitV>1.2){shake=Math.min(.5,p.hitV*.05);thud(clamp(p.hitV*.09,.15,.8),260,.25);const s=Math.sign(p.off),e=q.L[p.idx],y=hy(p.x,p.z);if(p.s.c.cyl)for(let i=0;i<12;i++)spark.emit({x:p.x+e.nx*s*.9,y:y+.45,z:p.z+e.nz*s*.9,vx:p.vx*.6+(Math.random()-.5)*6,vy:1+Math.random()*3.5,vz:p.vz*.6+(Math.random()-.5)*6,s:.07,g:0,L:.35+Math.random()*.4,a:1,c:[8,4,1]})}
+ const sl=R.vk==='bike'?p.slip*.4:p.slip,w=rear(me,p.x,p.z,p.h);if(sl>.2&&Math.random()<dt*45*sl)for(const e of w)puffAt(e[0],e[1],p.vx,p.vz,sl*.8);w.forEach((e,i)=>skid.put('a'+i,e[0],e[1],sl>.2?sl:0));
+ if(R.ph==='end'&&R.t-R.te>2.2)streetResult()}
+const mmss=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0').replace('.',',');
+function streetResult(){G0.state='result';for(let g=0;g<36000&&rivs.some(r=>!r.fin);g++){R.t+=SD;for(const r of rivs){rivalMove(r,SD);if(!r.fin&&r.s-(R.q.closed?30:0)>=(R.q.closed?R.q.n*R.laps:R.q.n-14))r.fin=R.t}}const k='r_'+R.rt.id+'_'+R.vk,pr=[1,.5,.3,.1][R.pos-1]*R.rt.pr,rec=!S.best[k]||R.fin<S.best[k];if(rec)S.best[k]=R.fin;S.money+=Math.round(pr);save();const lst=[{n:'Você',t:R.fin},...rivs.map(r=>({n:r.n,t:r.fin}))].sort((a,b)=>(a.t||1e9)-(b.t||1e9));
+ ov(`<h2>${R.pos===1?'Você venceu':R.pos+'º lugar'}</h2><p>${R.rt.n}</p><div class="big">${mmss(R.fin)}</div>${rec?'<p>Novo recorde neste percurso.</p>':`<p>Recorde: ${mmss(S.best[k])}</p>`}<dl>${lst.map((l,i)=>`<dt>${i+1}º ${l.n}</dt><dd></dd><dd>${l.t?mmss(l.t):'não chegou'}</dd>`).join('')}</dl><p>Prêmio de R$ ${fmt(pr)}.</p><div class="row"><button class="sec" id="b">Garagem</button><button class="go" id="a">De novo</button></div>`);$('a').onclick=startStreet;$('b').onclick=menu}
+
+trackData();
+window.jogo={ROUTES,cityH,startStreet,buildCity,VE,get rivs(){return rivs},S,me:()=>me,CARS,TR,Dragger,Drifter,specs,G0,get R(){return R},get q(){return qual},hit,setBot:b=>bot=b,startDrag,startDrift,menu,advance,camera,setQ,ren,swap,smoke,spark,draw,view:(x,y,z,a,b,c)=>{cam.position.set(x,y,z);cam.lookAt(a,b,c);cam.updateMatrixWorld();draw()}};
+try{await Promise.race([document.fonts.load('italic 800 40px "Barlow Condensed"'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+await step(20,'Asfaltando a pista…');makeAssets();await step(38,'Montando a garagem…');buildGarage();await step(50,'Preparando a reta…');buildStrip();await step(66,'Pintando as zebras…');buildTrack();await step(82,'Polindo os carros…');
+startQ();menu();
+await step(92,'Esquentando o motor…');for(const k of['reta','pista','garagem']){show(k);ren.compile(scene,cam)}
+await step(100,'Pronto');window.jogoOK=true;$('load').remove();last=performance.now();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
