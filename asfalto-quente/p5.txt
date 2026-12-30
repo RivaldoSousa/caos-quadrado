@@ -1,5 +1,5 @@
 PRE.dia={top:0x1f5fb8,hor:0xc4dbee,gnd:0x6b6257,sd:V(.5,.8,.35),sc:0xfff2d8,st:0,cl:0xf4f7fa,sun:0xfff3e0,si:4.2,sky:0xcfe2ff,gr:0x8a7a68,hi:1.05,fog:0xc9dbe8,fd:.0009,wet:0,exp:.86,bl:.07,night:0,beam:0};
-const DF={facil:{n:'Fácil',sk:.8,gap:10,md:1},normal:{n:'Normal',sk:.92,gap:35,md:2},dificil:{n:'Difícil',sk:1,gap:60,md:3.5}},DFS=Object.entries(DF).map(([k,v])=>[k,v.n]);
+const DF={facil:{n:'Fácil',sk:.75,gap:10,md:1},normal:{n:'Normal',sk:.92,gap:35,md:2},dificil:{n:'Difícil',sk:1,gap:60,md:3.5}},DFS=Object.entries(DF).map(([k,v])=>[k,v.n]);
 if(!S.v3){S.v3=1;S.time='dia';S.dif='facil';S.dir='volante';S.pista=0}
 class Facil extends Drifter{
  constructor(...a){super(...a);this.q=0}
@@ -15,7 +15,7 @@ class Facil extends Drifter{
   this.vx=Math.sin(ph)*v;this.vz=Math.cos(ph)*v;this.x+=this.vx*dt;this.z+=this.vz*dt;this.vl=v*Math.cos(bt);this.vs=v*Math.sin(bt);this.sp=Math.abs(v);this.beta=this.sp>2?bt:0;this.st=clamp(st*.32*(1-Math.min(1,Math.abs(bt)*2))+bt*.8,-.6,.6);
   this.slip=clamp((Math.abs(bt)-.1)*2.2,0,1)*go;if(gas&&sp<3&&v>=0)this.slip=Math.max(this.slip,.25);if(inp.hb&&sp>4)this.slip=Math.max(this.slip,.6);this.tail(dt,inp)}
 }
-const newDrv=(sp,x,z,h,T0,dr)=>{const F=S.dif==='dificil'?Drifter:Facil,p=new F(sp,x,z,h,T0);p.dr=dr;return p};
+const newDrv=(sp,x,z,h,T0,dr)=>{const F=sp.c.id in VE?(S.dif==='dificil'?Drifter:Facil):Fisica,p=new F(sp,x,z,h,T0);p.dr=dr;return p};
 function turnBack(){const p=R.p,s=p.T.L[p.idx],v=Math.min(6,p.sp);p.h=Math.atan2(s.tx,s.tz);p.x=s.x;p.z=s.z;p.vx=s.tx*v;p.vz=s.tz*v;p.r=p.st=0;R.wr=0;R.ch=undefined;camInit=1}
 function wrongWay(dt){const p=R.p,s=p.T.L[p.idx],bk=p.idx<1&&!p.T.closed?(p.x-s.x)*s.tx+(p.z-s.z)*s.tz:0;if(bk<-6){p.x-=s.tx*(bk+6);p.z-=s.tz*(bk+6);if(p.vx*s.tx+p.vz*s.tz<0)p.vx=p.vz=0}R.wr=p.vl>.5&&p.vx*s.tx+p.vz*s.tz<-3?(R.wr||0)+dt:0;if(R.wr>.8)msg('Contramão','#ffe08a',.4);if(R.wr>2)turnBack()}
 
