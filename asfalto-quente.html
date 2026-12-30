@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asfalto Quente</title>
+</head>
+<body style="margin:0;background:#14110f;color:#f6f1e7;font:20px Arial,sans-serif;display:grid;place-items:center;height:100vh">
+<p id="m">Carregando Asfalto Quente…</p>
+<script>
+const partes=[1,2,3,4,10].map(i=>'asfalto-quente/p'+i+'.txt');
+Promise.all(partes.map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(p);return(await r.text()).replace(/\s+$/,'')})).then(t=>{document.open();document.write(t.join('\n'));document.close()}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Confira a internet e recarregue a página.'});
+</script>
+</body>
+</html>
