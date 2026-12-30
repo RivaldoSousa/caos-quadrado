@@ -712,3 +712,58 @@ PlaneGeometry(5600,5600,230,230)§
 con§
 extras(g,near);lagos(g,near);
  HF=null§
+¤
+3§
+his.v*dt}
+}
+§
+(s,x,z,h,trk§
+const reMax=c=>c.id==='bike'?1.8:c.id==='moto'?3.5:7;
+class Drifter{constructor§
+¤
+3§
+k*muF*Nf*.8}§
+
+  let grip=§
+else if(vl>-reMax(c))Fx=-inp.brk*m*4.2}else if(inp.gas&&vl<-.1)Fx=Math.max(Fx,inp.gas*m*7);else if(!inp.gas)Fx-=m*clamp(vl*3,-1,1)*(inp.hb?5:.9);§
+¤
+3§
+-.75)*26;
+  §
+this.vx+=(sh§
+const lo=vl<0?clamp((10+vl)/3,0,1):clamp(1-sp/5,0,1);§
+¤
+3§
+p(sp/6,0,1);§
+this.slip=Ma§
+if(inp.gas&&sp<3&&vl>=0&&!inp.brk)§
+¤
+3§
+itV=vn;
+    §
+}}}
+}
+
+const§
+const q=Math.sign(Math.sin(this.h)*t.s.tx+Math.cos(this.h)*t.s.tz)||1,da=wrap(Math.atan2(t.s.tx*q,t.s.tz*q)-this.h);this.h+=da*clamp(vn*.02,0,.2)+(inp.gas&&vl>-.5?clamp(da*4,-1.8,1.8)*dt:0)§
+¤
+3§
+beforeend','§
+');mk('R',[[§
+<button data-k="brk" class="g">Freio / Ré</button>§
+¤
+3§
+e mk('R',[['nos','Nitro'],['hb','Freio de mão'],§
+,['gas','Gás§
+['brk','Freio / Ré']§
+¤
+3§
+:K.nos?1:0};§
+g.buttons[i]§
+o.st*=.6+.4*Math.abs(o.st);if(g){const b=i=>§
+¤
+4§
+seio livre. §
+':'');
+ if(p§
+Parado, segure Freio / Ré para voltar§
