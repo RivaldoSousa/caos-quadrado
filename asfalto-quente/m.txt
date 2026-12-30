@@ -1,0 +1,604 @@
+1§
+{#tip{top:§
+}#tach§
+114px§
+¤
+1§
+n{top:§
+}#heat§
+236px§
+¤
+1§
+ip{position:absolute;top:§
+;left:§
+116px§
+¤
+1§
+g{position:absolute;top:§
+1 "Bar§
+76px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#14110fb8;border-radius:4px;padding:5px 12px;font:italic 700 21px/1.§
+¤
+1§
+k;font-size:§
+;color§
+19px§
+¤
+1§
+n{position:absolute;top:§
+/1 "Ba§
+70px;right:14px;text-align:right;font:italic 800 34px§
+¤
+1§
+0500}
+§
+.pad.s§
+#wheel.giro{width:140px;height:34px;pointer-events:none;opacity:.8}#wheel.giro i{width:26px;height:26px;margin:-13px}#wheel.giro::before,#wheel.giro::after{font-size:14px}
+§
+¤
+3§
+..on){§
+.bulbs§
+RT§
+¤
+3§
+{closeOv(§
+);for(§
+);pads(R.k==='drag'§
+¤
+3§
+,s.tz)§
+),scor§
+,TR,1§
+¤
+3§
+100,p:§
+(specs§
+newDrv§
+¤
+3§
+e){clearRace();§
+);me=n§
+const rt=DRIFTS[S.pista]||DRIFTS[0];TR=rt.T;show('cidade');cityFrame(0,rt);DRIFTS.forEach(r=>r.T.zg.visible=true§
+¤
+3§
+1:0}),§
+.4),rv§
+2§
+¤
+3§
+ar]),-§
+.4),o:§
+2§
+¤
+3§
+time);§
+;hudMo§
+RT.fin.position.set(0,RT.H(0,S.dist+2.6)-.08,S.dist+2.6)§
+¤
+3§
+);show('§
+;me=ne§
+cidade');cityFrame(1);const rv={...RIVALS[S.riv]};rv.sk*=DF[S.dif].sk§
+¤
+3§
+Q()});§
+$('bk'§
+bind('di',async v=>{S.dir=v;if(v==='giro'){const m=await gyroOn();if($('dm'))$('dm').textContent=m||'Giroscópio ligado. Incline o celular como um volante.';if(m){S.dir='volante';const b=$('di');if(b)b.querySelectorAll('.op').forEach(q=>q.classList.toggle('on',q.dataset.v==='volante'))}}save()});§
+¤
+3§
+snd))}§
+<p>Qua§
+<p>Direção</p>${opts('di',[['volante','Volante na tela'],['giro','Giroscópio']],S.dir)}<p id="dm">No giroscópio, segure o celular deitado e incline como um volante.</p>§
+¤
+3§
+tar</button></div>`);
+ bind('§
+fm',v=§
+pi',v=>S.pista=+v);bind('df',v=>S.dif=v);bind('§
+¤
+3§
+ dobro§
+${opts§
+. Bater corta os pontos da sequência pela metade.</p>${opts('pi',DRIFTS.map((r,i)=>[i,r.n]),S.pista)}${opts('df',DFS,S.dif)}§
+¤
+3§
+t</h2><p>§
+. As á§
+Segure o gás e vire para o lado da curva: o carro escorrega sozinho. O freio de mão abre mais o ângulo§
+¤
+3§
+t=+v);bind('§
+tm',v=§
+df',v=>S.dif=v);bind('§
+¤
+3§
+}${opts('§
+tm',TI§
+df',DFS,S.dif)}${opts('§
+¤
+3§
+h2><p>§
+Aqueça§
+Na Rua do Comércio, saindo da Matriz. §
+¤
+3§
+'Noite§
+']];
+f§
+§
+¤
+3§
+ES=[['§
+tarde'§
+dia','Dia'],['§
+¤
+3§
+6);
+  §
+const §
+this.tail(dt,inp)}
+ tail(dt,inp){const s=this.s,c=s.c,vl=this.vl,sp=this.sp,bt=this.beta;
+  §
+¤
+3§
++steer§
+,-1,1)§
++gyroSt()§
+¤
+3§
+g']],1§
+)}
+ fo§
+);gyroZero(§
+¤
+3§
+Pad();§
+mk('R'§
+if(S.dir==='giro'){$('wheel').className='giro';$('L').insertAdjacentHTML('beforeend','<button data-k="brk" class="g">Freio</button>');mk('R',[['nos','Nitro'],['hb','Freio de mão'],['gas','Gás','g']],1)}else §
+¤
+3§
+em=g}
+§
+
+
+cons§
+let TR=null;§
+¤
+3§
+4];
+function §
+banner§
+§
+¤
+4§
+p}}
+  §
+);
+  i§
+wrongWay(dt§
+¤
+4§
+*=gap>§
+?1.08:§
+DF[S.dif].gap?.86:gap<-45&&S.dif!=='facil'§
+¤
+4§
+85][i]§
+,top,a§
+*DF[S.dif].sk§
+¤
+4§
+.tz),q§
+);p.no§
+,0§
+¤
+4§
+[8],p=§
+(sp,s.§
+newDrv§
+¤
+4§
+S.veh;§
+);
+ co§
+cityFrame(0,rt);DRIFTS.forEach(r=>r.T.zg.visible=false§
+¤
+4§
+ull();§
+;const§
+startStreet()}}
+function startStreet(){clearRace();show('cidade')§
+¤
+4§
+;bind('§
+rt',v=§
+df',v=>S.dif=v);bind('§
+¤
+4§
+{ROUTES§
+.map((§
+.filter(r=>!r.hide)§
+¤
+4§
+opts('§
+vh',[[§
+df',DFS,S.dif)}${opts('§
+¤
+4§
+dd(a)}§
+);
+ HF§
+);
+ extras(g,near§
+¤
+4§
+13]],-§
+,1,1),§
+q.hw,q.hw,.09§
+¤
+4§
+');else§
+mesh(d§
+ if(!r.hide){gt(L[30],'LARGADA');if(!r.soft)gt(L[n-14],'CHEGADA')}if(!r.hide)§
+¤
+4§
+try(t,§
+,a);o.§
+q.lim*2+1§
+¤
+4§
+5);if(§
+near(x§
+!r.soft&&§
+¤
+4§
+e(fr,-§
+
+  con§
+q.hw,q.hw,r.hide?.07:.06,1/7,1/7),mats.rua,r.lim?g:a);if(r.lim)for(const d of[-1,1]){let run=[];const m=L[n/4|0],ins=near(m.x+m.nx*d*13,m.z+m.nz*d*13,(e,l)=>e.s===-2&&l<8),fl=()=>{if(run.length>1){const S0=(a,b,y,m)=>mesh(drape(run,d>0?a:-b,d>0?b:-a,y,1/4,1/3),m,g);S0(q.hw+.3,q.hw+2.4,.13,ins?mats.ciclo||(mats.ciclo=new T.MeshStandardMaterial({color:0xa8452e,roughness:.95})):mats.walk);S0(q.hw,q.hw+.32,.15,mats.meio||(mats.meio=new T.MeshStandardMaterial({color:0xe2a81f,roughness:.8})));mesh(drapeWall(run,d*q.hw,-.1,.15,1/3),mats.walk,g)}run=[]};fr.forEach(s=>{const o=d*(q.hw+1.2);if(near(s.x+s.nx*o,s.z+s.nz*o,(e,l)=>e.s>=0&&e.s!==18&&e.s!==19&&l<e.w+1.3||e.s===-1&&e.r!==r&&l<e.w+1||e.s===-1&&e.r===r&&l<q.hw))fl();else run.push(s)});fl()}§
+¤
+4§
+===-1?§
+:e.w+.§
+e.w+1.5§
+¤
+4§
+(mobile?§
+);i++)§
+240:400§
+¤
+4§
+))}});
+ §
+for(le§
+ck.forEach((q,i)=>{for(const d of[-1,1])if(i%2===(d>0?0:1)){const o=d*rr(3.2,4.6),x=q.x+q.nx*o,z=q.z+q.nz*o;if(!near(x,z,(e,l)=>e.s!==-2&&l<e.w+1.6))put(tr,x,z,rr(1.05,1.6))}});
+ §
+¤
+4§
+g)});
+ §
+
+ cons§
+buildLugares(g,near,ch,sq,spots,spots[2]);§
+¤
+4§
+d})),g§
+);
+  c§
+§
+¤
+4§
+l.length§
+)retur§
+||k===2§
+¤
+4§
+y,cityH(§
+,r:Mat§
+X+a,Z+b));spots[kind].push({x:X,z:Z,y:y-.05,f:rnd(),v:kind===2?rnd()*6|0:-1§
+¤
+4§
+ shop=§
+;let y§
+rnd()<(s.med?.5:i===1?.85:i===0||i===6||i===7||i===9?.38:.06),kind=shop?2:rnd()<.12?3:rnd()<.55?0:1,yd=kind<2?2.7:0,X=x+q.nx*d*yd,Z=z+q.nz*d*yd§
+¤
+4§
+i?6.2:§
+7.4)))§
+e.s===-1?6.4:§
+¤
+4§
+p.z-z)<§
+))cont§
+10.95§
+¤
+4§
+)),x=q.x+q.nx*o,z=q.z+q.nz*o;if(§
+sq.som§
+Math.hypot(toM(PORT).x-x,toM(PORT).z-z)<46||§
+¤
+4§
+s.w+2.§
+)),x=q§
+3+dep/2+(i===18||i===19?2.4:0§
+¤
+4§
+h-1;k+§
+){cons§
++§
+¤
+4§
+TINT=[§
+];
+ ST§
+0xf6f3ec,0xefdcb8,0xc3d8da,0xe6c2ae,0xd2dcc2,0xe4dfd5,0xf3e6bd,0xddd3dc,0xf0ede6§
+¤
+4§
+r=new T.MeshStandardMaterial({color:§
+,norma§
+0x7a6236,roughness:.12,metalness:.15§
+¤
+4§
+tries(§
+,g);me§
+yel),new T.MeshStandardMaterial({color:0xe2a81f,roughness:.8}),g);mesh(mergeGeometries(whi),new T.MeshStandardMaterial({roughness:.85,map:tex(canvas(8,64,c=>{c.fillStyle='#8f887d';c.fillRect(0,0,8,64);c.fillStyle='#e9e6de';c.fillRect(0,0,8,30)}))}),g);const rua=mats.rua=mats.road.clone();rua.onBeforeCompile=mats.road.onBeforeCompile;rua.color.setRGB(1.5,1.4,1.28);mesh(mergeGeometries(roads),rua§
+¤
+4§
+.w>4.5§
+)for(l§
+&&!s.med§
+¤
+4§
+1.6:l<§
+)))fl(§
+e.w-.1§
+¤
+4§
+13,1/3))§
+}run=[§
+;(i<2||i===9||i>17?yel:whi).push(drape(run,d>0?s.w-.02:-s.w-.3,d>0?s.w+.3:-s.w+.02,.145,1/4,1))§
+¤
+4§
+,-.02+§
+*.0025§
+Math.min(i,24)§
+¤
+4§
+g)}
+ const §
+roads=§
+yel=[],whi=[],§
+¤
+4§
+:-1,w:§
+));
+ {§
+r.T.hw,r})§
+¤
+4§
+(r)});§
+.forEa§
+ROUTES.forEach(r=>r.T.L§
+¤
+4§
+,3400,§
+);tg.r§
+150,150§
+¤
+4§
+}
+ if(kind===§
+3){R(0§
+§
+¤
+4§
+n,lim:§
+4.8,cl§
+r.lim||r.soft||6.2,hw:r.hw||§
+¤
+4§
+:2200}§
+];
+fun§
+,
+ {id:'avenida',n:'Avenida do Córrego',d:'Vai e volta pelas margens, com curvas abertas e dois retornos',laps:2,closed:1,drift:1,hw:6.4,lim:7.6,p:[[1012,205],[1015,262],[983,330],[951,398],[951,500],[966,596],[994,592],[973,500],[973,400],[1004,336],[1036,264],[1034,212]],pr:2000},
+ {id:'mavsa',n:'Do trevo ao Mavsa Resort',d:'Do trevo da SP-143, pela Avenida 3 de Maio, até a portaria do resort',laps:1,closed:0,hw:4.4,lim:0,soft:5.6,p:[[1148.1, 769.9], [1139.8, 769.9], [1132.3, 769.9], [1121.1, 764.3], [1108.3, 752.1], [1049.1, 697.1], [1028.8, 677.7], [991.3, 640.5], [979.3, 628.3], [962.8, 612.2], [953.0, 603.3], [941.0, 591.9], [934.3, 585.5], [923.8, 574.9], [913.3, 565.2], [893.0, 548.2], [845.0, 504.6], [800.8, 462.5], [763.2, 426.1], [758.0, 421.2], [716.7, 380.8], [664.2, 329.8], [568.9, 241.6], [510.4, 187.4], [492.4, 170.4], [461.7, 140.5], [412.9, 91.9], [405.4, 84.7], [322.9, 7.0], [310.1, -6.0], [304.9, -10.8], [290.6, -23.8], [280.9, -33.5], [252.4, -61.8], [245.6, -68.3], [245.6, -75.5], [249.4, -86.9], [254.6, -96.6], [224.6, -103.9], [150.3, -109.5], [138.3, -111.1], [115.1, -112.8], [44.6, -119.2], [28.8, -120.9], [-70.2, -127.3], [-97.2, -129.8], [-116.7, -132.2], [-175.2, -137.8], [-241.3, -142.7], [-265.3, -145.1], [-282.9, -158.1]],pr:3000},
+ {id:'reta',hide:1,laps:1,closed:0,hw:5.2,p:[RT.a,RT.b]}];
+ROUTES[0].drift=1;const DRIFTS=[ROUTES[3],ROUTES[0]§
+¤
+4§
+5,395]§
+];
+con§
+];
+const RT={a:[791.6,413.7],b:[1150.4,783.1],z0:62};
+const PORT=[-282.9, -158.1§
+¤
+4§
+1},
+ {n:'§
+Estrad§
+Avenida 3 de Maio',w:11,med:1,p:[[1148.1, 774.6], [1131.0, 774.4], [1118.3, 768.0], [1105.1, 755.5], [1045.9, 700.5], [1025.5, 681.0], [988.0, 643.8], [976.0, 631.6], [959.6, 615.6], [949.8, 606.7], [937.8, 595.3], [920.6, 578.3], [910.2, 568.7], [889.9, 551.7], [841.8, 508.0], [797.6, 465.9], [760.0, 429.5], [713.4, 384.1], [661.0, 333.2], [565.7, 245.0], [507.2, 190.8], [489.2, 173.8], [458.4, 143.8], [409.6, 95.2], [402.2, 88.1], [319.7, 10.4], [306.8, -2.7], [287.4, -20.4], [277.6, -30.2], [249.1, -58.5], [241.4, -66.2], [241.0, -76.4], [245.1, -88.7], [224.0, -99.3], [149.9, -104.9], [137.9, -106.5], [114.7, -108.2], [44.2, -114.6], [28.5, -116.2], [-70.5, -122.6], [-97.7, -125.2], [-117.2, -127.6], [-175.6, -133.2], [-241.7, -138.1], [-265.8, -140.5]]},
+ {n:'Acesso ao Mavsa',w:4.6,far:1,p:[[-265.3, -145.1], [-301.3, -171.8], [-332.8, -199.3], [-338.8, -205.8], [-343.3, -211.5], [-350.0, -236.5], [-358.3, -281.9], [-362.0, -304.5], [-368.0, -352.2], [-368.8, -362.0], [-396.5, -360.3], [-420.6, -357.9], [-432.6, -361.1], [-437.1, -366.8], [-437.8, -390.3], [-437.1, -398.4]]},
+ {n:'Rua Afonso Pena',w:3.8,p:[[42, -304], [22, -133]]},
+ {n:'Rua Getúlio Vargas',w:3.8,p:[[42, -315], [269, -288]]},
+ {n:'Rua Deodoro da Fonseca',w:3.8,p:[[39, -267], [261, -243]]},
+ {n:'Rua Washington Luiz',w:3.8,p:[[35, -216], [256, -194]]},
+ {n:'Rua Floriano Peixoto',w:3.8,p:[[32, -168], [251, -147]]},
+ {n:'Rua Úrsula Sablevicius',w:3.8,p:[[92, -116], [68, 68]]},
+ {n:'Rua Luiz de Moura',w:3.8,p:[[-219, -133], [-235, 39]]},
+ {n:'Rua José Maria Saturnino de Assis',w:3.8,p:[[-375, -18], [-219, 7], [-34, 20], [164, 39]]},
+ {n:'Rua Antônio Dias de Miranda',w:3.8,p:[[-972, -33], [-651, -20]]},
+ {n:'Rua José Dias de Miranda',w:3.8,p:[[-972, -128], [-979, 63]]},
+ {n:'Rua Fátima Soares',w:3.8,p:[[-915, -128], [-918, 63]]},
+ {n:'Travessa do Haras',w:3.8,p:[[-774, -128], [-771, 63]]},
+ {n:'Rua Vereador Almiro da Silva',w:3.8,p:[[250, -197], [376, -234], [553, -242], [762, -208], [972, -186]]},
+ {n:'Rua Sete de Setembro',w:3.8,p:[[257, -125], [360, -90], [440, 34], [553, 146], [714, 302]]},
+ {n:'Rua Manaus',w:3.8,p:[[513, 34], [625, 146], [714, 222]]},
+ {n:'Rua Magoo',w:3.8,p:[[542, -224], [542, -74]]},
+ {n:'Rua Annibal',w:3.8,p:[[427, -102], [540, -148]]},
+ {n:'Rua Xirvan',w:3.8,p:[[366, -173], [434, -90]]},
+ {n:'Rua Corsa',w:3.8,p:[[376, -173], [485, -202]]},
+ {n:'Rua João Batista da Silva',w:3.8,p:[[315, -173], [324, -333], [363, -548]]},
+ {n:'§
+¤
+4§
+p(b,0,§
+)],q=[§
+16)*17+clamp(a,0,16§
+¤
+4§
+1.8,0,§
+.999),§
+15§
+¤
+4§
+u=clamp((§
+.999),§
+1794.7-x)/188.9,0,15§
+¤
+4§
+98 597§
+'.spli§
+ 653 644 631 623 623 623 622 629 630 626 622 611 599 600 601 599 594 643 636 631 646 630 624 615 618 623 623 618 608 602 614 615 610 602 647 645 647 651 656 643 624 614 609 610 606 607 614 620 617 615 613§
+¤
+4§
+9 605 §
+625 62§
+653 645 632 §
+¤
+4§
+3 613 611§
+ 638 6§
+ 649 643 630§
+¤
+4§
+5 621 §
+640 64§
+633 632 634 §
+¤
+4§
+15 625§
+ 635 6§
+ 626 621 627§
+¤
+4§
+3 623 §
+617 61§
+634 632 618 §
+¤
+4§
+22 625§
+ 618 6§
+ 629 637 624§
+¤
+4§
+2 630 §
+624 61§
+621 637 634 §
+¤
+4§
+16 624§
+ 630 6§
+ 621 627 634§
+¤
+4§
+4 620 §
+621 61§
+615 630 628 §
+¤
+4§
+11 616§
+ 621 6§
+ 617 632 624§
+¤
+4§
+04 622 §
+620 61§
+627 619 622 §
+¤
+4§
+89 588§
+ 622 6§
+ 618 620 623§
+¤
+4§
+0 589 §
+616 61§
+613 616 618 §
+¤
+4§
+ELEV='§
+602 61§
+610 611 611 §
+¤
+4§
+z=d.v;§
+d.x+Ma§
+place(car,§
+¤
+4§
+9}
+   §
+if(p.g§
+if(camMode!==2||b||R.end){_t.y+=hy(_t.x,_t.z);_l.y+=hy(_l.x,_l.z)}else{_t.y+=hy(x,z);_l.y+=hy(x,z+20)}§
+¤
+4§
+');mini(p§
+)}}
+
+l§
+,TR§
+¤
+4§
+Z?' · §
+em dob§
+§
+¤
+4§
+ni(p,t§
+){cons§
+§
+¤
+4§
+ze com §
+ ponto§
+${fmt(g[0])}, prata com ${fmt(g[1])} e ouro com ${fmt(g[2])}§
+¤
+4§
+();const §
+'}</h2§
+g=[1500,4000,8000].map(v=>v*DF[S.dif].md),md=s>=g[2]?'Ouro':s>=g[1]?'Prata':s>=g[0]?'Bronze':'';if(md)S.money+=g[0]/5;
+ ov(`<h2>${md?'Você ganhou '+md.toLowerCase():'Faltou pouco§
+¤
+4§
+ateu, §
+)}}
+ c§
+metade dos pontos','#ffe08a',.8§
+¤
+4§
+;if(p.hitV>§
+;R.mul§
+4&&R.chain>0){R.chain*=.5§
+¤
+4§
+*.9,y:§
+.45,z:§
+hy(p.x,p.z)+§
+¤
+4§
+d<=z.h§
+});R.c§
+§
+¤
+4§
+R.t<6?§
+);
+  c§
+S.dir==='giro'?'Segure o gás e incline o celular para o lado da curva':'Segure o gás e vire para o lado da curva':'');wrongWay(dt§
+¤
+10§
+=menu}§
+§
+§
