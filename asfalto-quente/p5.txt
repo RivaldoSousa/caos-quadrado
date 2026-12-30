@@ -3,21 +3,21 @@ const DF={facil:{n:'Fácil',sk:.8,gap:10,md:1},normal:{n:'Normal',sk:.92,gap:35,
 if(!S.v3){S.v3=1;S.time='dia';S.dif='facil';S.dir='volante';S.pista=0}
 class Facil extends Drifter{
  constructor(...a){super(...a);this.q=0}
- step(dt,inp){const s=this.s,c=s.c,q=this.T,L=q.L,n=q.n,w=i=>q.closed?(i%n+n)%n:clamp(i,0,n-1),sh=Math.sin(this.h),ch=Math.cos(this.h);let v=Math.hypot(this.vx,this.vz);const back=this.vx*sh+this.vz*ch<-.2;let ph=v>.8?Math.atan2(this.vx,this.vz)+(back?PI:0):this.h,bt=wrap(ph-this.h);if(back)v=-v;const sp=Math.abs(v),i=this.idx<0?0:this.idx;
+ step(dt,inp){const s=this.s,c=s.c,q=this.T,L=q.L,n=q.n,w=i=>q.closed?(i%n+n)%n:clamp(i,0,n-1),sh=Math.sin(this.h),ch=Math.cos(this.h);let v=Math.hypot(this.vx,this.vz);const back=this.vx*sh+this.vz*ch<0;let ph=v>.8?Math.atan2(this.vx,this.vz)+(back?PI:0):this.h,bt=wrap(ph-this.h);if(back)v=-v;const sp=Math.abs(v),i=this.idx<0?0:this.idx;
   this.q=damp(this.q,inp.st,10,dt);let vt=99,gas=inp.gas;const A=s.mu*GR*(this.dr?1.12:1.2)*(inp.hb?1.2:1);for(let j=2;j<26;j+=2){const k=Math.abs(L[w(i+j)].k);if(k>.012)vt=Math.min(vt,Math.sqrt(A*.86/k+2*6*Math.max(0,j-3)*2))}
   const la=L[w(i+Math.round(3+sp*.3))],e=wrap(Math.atan2(la.x-this.x,la.z-this.z)-ph);let st=this.q;if(v>3)st=clamp(st+(Math.abs(e)<1.6?clamp(e*1.5,-.6,.6)*(st*e<0&&Math.abs(st)>.3?.25:1):0),-1,1);
   this.nosOn=inp.nos>0&&this.nos>0&&gas>0;if(this.nosOn)this.nos=Math.max(0,this.nos-dt*.33);if(this.sh>0)this.sh-=dt;
-  const go=clamp((sp-5)/4,0,1),tb=-Math.sign(this.q)*Math.pow(Math.abs(this.q),.7)*go*(inp.hb?.85:this.dr?(gas?.66:.3):.07);
-  let a=0;if(gas)a+=gas*Math.min(s.tq*560*(this.nosOn?1.5:1)/(s.m*Math.max(sp,7)),s.mu*GR*.6);if(sp>vt*1.06&&v>0)a=-Math.min(9,(sp-vt)*3+2);if(inp.hb&&v>4)a-=2.5;if(inp.brk)a=v>.5?-10*inp.brk:v>-7?-4.5:0;
-  a-=Math.sign(v)*((c.cd||.42)*v*v+sp*(c.rr||14))/s.m+(v>2?Math.abs(bt)*sp*sp*.018:0)+(gas||inp.brk?0:Math.sign(v)*Math.min(1.4,sp));
+  const go=v>0?clamp((sp-5)/4,0,1):0,tb=-Math.sign(this.q)*Math.pow(Math.abs(this.q),.7)*go*(inp.hb?.85:this.dr?(gas?.66:.3):.07);
+  let a=0;if(gas)a+=gas*Math.min(s.tq*560*(this.nosOn?1.5:1)/(s.m*Math.max(sp,7)),s.mu*GR*.6)+(v<-.1?6*gas:0);if(sp>vt*1.06&&v>0)a=-Math.min(9,(sp-vt)*3+2);if(inp.hb&&v>4)a-=2.5;if(inp.hb&&!gas&&sp<=4)a-=Math.sign(v)*Math.min(5,sp*20);if(inp.brk)a=v>.5?-10*inp.brk:v>-reMax(c)?-4.5*inp.brk:0;
+  a-=Math.sign(v)*((c.cd||.42)*v*v+sp*(c.rr||14))/s.m+(v>2?Math.abs(bt)*sp*sp*.018:0)+(gas||inp.brk?0:Math.sign(v)*Math.min(v<0?3.5:1.4,sp*4));
   if(HF){const g=1.5,X=Math.sin(ph),Z=Math.cos(ph);a-=5*(HF(this.x+X*g,this.z+Z*g)-HF(this.x-X*g,this.z-Z*g))/(2*g)}
   v+=a*dt;if(!gas&&!inp.brk&&Math.abs(v)<.05)v=0;const om=st*Math.min(A/Math.max(sp,1),sp*.24)*(v<0?-1:1);ph+=om*dt;bt=damp(bt,tb,inp.hb?6:3.6,dt);const h=ph-bt;this.r=clamp(wrap(h-this.h)/dt,-3.4,3.4);this.h=h;
   this.vx=Math.sin(ph)*v;this.vz=Math.cos(ph)*v;this.x+=this.vx*dt;this.z+=this.vz*dt;this.vl=v*Math.cos(bt);this.vs=v*Math.sin(bt);this.sp=Math.abs(v);this.beta=this.sp>2?bt:0;this.st=clamp(st*.32*(1-Math.min(1,Math.abs(bt)*2))+bt*.8,-.6,.6);
-  this.slip=clamp((Math.abs(bt)-.1)*2.2,0,1)*go;if(gas&&sp<6)this.slip=Math.max(this.slip,.25);if(inp.hb&&sp>4)this.slip=Math.max(this.slip,.6);this.tail(dt,inp)}
+  this.slip=clamp((Math.abs(bt)-.1)*2.2,0,1)*go;if(gas&&sp<3&&v>=0)this.slip=Math.max(this.slip,.25);if(inp.hb&&sp>4)this.slip=Math.max(this.slip,.6);this.tail(dt,inp)}
 }
 const newDrv=(sp,x,z,h,T0,dr)=>{const F=S.dif==='dificil'?Drifter:Facil,p=new F(sp,x,z,h,T0);p.dr=dr;return p};
 function turnBack(){const p=R.p,s=p.T.L[p.idx],v=Math.min(6,p.sp);p.h=Math.atan2(s.tx,s.tz);p.x=s.x;p.z=s.z;p.vx=s.tx*v;p.vz=s.tz*v;p.r=p.st=0;R.wr=0;R.ch=undefined;camInit=1}
-function wrongWay(dt){const p=R.p,s=p.T.L[p.idx];R.wr=p.vx*s.tx+p.vz*s.tz<-3?(R.wr||0)+dt:0;if(R.wr>.8)msg('Contramão','#ffe08a',.4);if(R.wr>2)turnBack()}
+function wrongWay(dt){const p=R.p,s=p.T.L[p.idx],bk=p.idx<1&&!p.T.closed?(p.x-s.x)*s.tx+(p.z-s.z)*s.tz:0;if(bk<-6){p.x-=s.tx*(bk+6);p.z-=s.tz*(bk+6);if(p.vx*s.tx+p.vz*s.tz<0)p.vx=p.vz=0}R.wr=p.vl>.5&&p.vx*s.tx+p.vz*s.tz<-3?(R.wr||0)+dt:0;if(R.wr>.8)msg('Contramão','#ffe08a',.4);if(R.wr>2)turnBack()}
 
 const gy={on:0,raw:0,zero:0,seen:0};
 function gyroRead(e){if(e.beta==null||e.gamma==null)return;const b=e.beta*PI/180,g=e.gamma*PI/180,a=((screen.orientation?screen.orientation.angle:window.orientation)||0)*PI/180,x=-Math.cos(b)*Math.sin(g),y=Math.sin(b);gy.raw=Math.asin(clamp(x*Math.cos(a)-y*Math.sin(a),-1,1))*180/PI;gy.seen=1}
