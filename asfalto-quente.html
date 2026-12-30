@@ -8,8 +8,8 @@
 <body style="margin:0;background:#14110f;color:#f6f1e7;font:20px Arial,sans-serif;display:grid;place-items:center;height:100vh">
 <p id="m">Carregando Asfalto Quente…</p>
 <script>
-const partes=[1,2,3,4,10].map(i=>'asfalto-quente/p'+i+'.txt');
-Promise.all(partes.map(async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(p);return(await r.text()).replace(/\s+$/,'')})).then(t=>{document.open();document.write(t.join('\n'));document.close()}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Confira a internet e recarregue a página.'});
+const ler=async f=>{const r=await fetch('asfalto-quente/'+f,{cache:'no-cache'});if(!r.ok)throw new Error(f);return(await r.text()).replace(/[ \t]+$/gm,'').replace(/\s+$/,'')};
+Promise.all(['p1.txt','p2.txt','p3.txt','p4.txt','p10.txt','m.txt','p5.txt'].map(ler)).then(([a,b,c,d,e,m,n])=>{const P={1:a,2:b,3:c,4:d,10:e};for(const o of m.split('\n¤\n')){const[k,i,f,t]=o.slice(0,-1).split('§\n');const x=P[k],s=x.indexOf(i)+i.length,z=f?x.indexOf(f,s):x.length;if(x.indexOf(i)<0||z<0)throw new Error(k);P[k]=x.slice(0,s)+t+x.slice(z)}document.open();document.write([P[1],P[2],P[3],P[4],P[10],n].join('\n'));document.close()}).catch(()=>{document.getElementById('m').textContent='Não consegui carregar o jogo. Confira a internet e recarregue a página.'});
 </script>
 </body>
 </html>
