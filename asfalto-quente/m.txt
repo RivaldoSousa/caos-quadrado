@@ -767,3 +767,148 @@ seio livre. §
 ':'');
  if(p§
 Parado, segure Freio / Ré para voltar§
+¤
+10§
+artStreet;$('b').onclick=menu}§
+§
+
+let VOLTA=null,CID=null;
+const BAIRROS=[['Centro',[760,440]],['Jardim Alvorada',[150,-210]],['Vila Cruzeiro',[430,-165]],['Jupiá',[735,60]],['Jataí',[560,-610]],['Mavsa',[-250,-440]]];
+const RADARES=[[-60,-118],[560,240],[660,-231],[185,-490],[1095,290],[0,-426]];
+function grafo(){const T0=rede();if(T0.N)return T0;const N=[],C=16,G=new Map();STREETS.forEach((s,si)=>{s.b=N.length;s.L.forEach((q,i)=>N.push({x:q.x,z:q.z,si,i,e:[],j:[]}));for(let i=0;i+1<s.L.length;i++){const a=s.b+i,d=Math.hypot(N[a].x-N[a+1].x,N[a].z-N[a+1].z);N[a].e.push([a+1,d]);N[a+1].e.push([a,d])}});
+ N.forEach((n,i)=>{const k=Math.floor(n.x/C)+','+Math.floor(n.z/C);G.has(k)||G.set(k,[]);G.get(k).push(i)});
+ N.forEach((n,i)=>{const a=Math.floor(n.x/C),b=Math.floor(n.z/C);for(let u=-1;u<2;u++)for(let v=-1;v<2;v++)for(const j of G.get((a+u)+','+(b+v))||[]){const m=N[j];if(m.si===n.si)continue;const d=Math.hypot(m.x-n.x,m.z-n.z);if(d<Math.max(STREETS[n.si].w,STREETS[m.si].w)+2){n.e.push([j,d+3]);n.j.push(j)}}});
+ T0.N=N;return T0}
+const noPerto=(x,z)=>{const N=grafo().N;let b=0,v=1e9;for(let i=0;i<N.length;i++){const d=(N[i].x-x)**2+(N[i].z-z)**2;if(d<v){v=d;b=i}}return b};
+function caminho(s,t){const N=grafo().N,D=new Float64Array(N.length).fill(1e9),P=new Int32Array(N.length).fill(-1),H=[];const put=(d,i)=>{let k=H.push([d,i])-1;while(k){const p=k-1>>1;if(H[p][0]<=H[k][0])break;[H[p],H[k]]=[H[k],H[p]];k=p}},get=()=>{const r=H[0],l=H.pop();if(H.length){H[0]=l;let k=0;for(;;){let c=2*k+1;if(c>=H.length)break;if(c+1<H.length&&H[c+1][0]<H[c][0])c++;if(H[k][0]<=H[c][0])break;[H[k],H[c]]=[H[c],H[k]];k=c}}return r};
+ D[s]=0;put(0,s);while(H.length){const[d,u]=get();if(u===t)break;if(d>D[u])continue;for(const[v,w]of N[u].e)if(d+w<D[v]){D[v]=d+w;P[v]=u;put(d+w,v)}}if(D[t]>=1e9)return null;const r=[];for(let u=t;u>=0;u=P[u])r.push(N[u]);return r.reverse()}
+function pontos(){const l=[];ROUTES.forEach((r,i)=>{if(r.hide)return;const s=r.T.L[8];l.push({t:'rua',i,n:r.n,d:r.d,x:s.x,z:s.z,c:0xff7a1a})});DRIFTS.forEach((r,i)=>{const s=r.T.L[r.T.n>>1];l.push({t:'drift',i,n:'Drift: '+r.n,d:'Desafio de 100 segundos',x:s.x,z:s.z,c:0x2fb4ff})});const a=toM(RT.a);l.push({t:'drag',n:'Arrancada',d:'Rua do Comércio, saindo da Matriz',x:a.x,z:a.z,c:0xff3b30});const T0=rede();for(const p of l){const b=T0.near(p.x,p.z);p.x=b.qx;p.z=b.qz}for(let i=1;i<l.length;i++)for(let k=0;k<6&&l.slice(0,i).some(o=>Math.hypot(o.x-l[i].x,o.z-l[i].z)<18);k++){const b=T0.near(l[i].x,l[i].z),q=T0.near(l[i].x+b.ux/b.l*20,l[i].z+b.uz/b.l*20);l[i].x=q.qx;l[i].z=q.qz}return l}
+function montaCidade(){if(CID)return CID;const g=new T.Group(),P=pontos(),ring=new T.RingGeometry(3.4,4.3,40).rotateX(-PI/2),col=new T.CylinderGeometry(3.7,3.7,26,28,1,true).translate(0,13,0),fade=tex(canvas(8,128,c=>{const q=c.createLinearGradient(0,0,0,128);q.addColorStop(0,'#000');q.addColorStop(1,'#fff');c.fillStyle=q;c.fillRect(0,0,8,128)}));
+ for(const p of P){const o=new T.Group(),M0=(k,m)=>new T.MeshBasicMaterial({color:p.c,transparent:true,opacity:k,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,map:m||null});o.position.set(p.x,cityH(p.x,p.z)+.18,p.z);o.add(new T.Mesh(ring,M0(.9)),new T.Mesh(col,M0(.34,fade)));
+  const s=new T.Sprite(new T.SpriteMaterial({map:tex(canvas(512,96,c=>{c.font='italic 800 52px "Barlow Condensed",Arial';c.textAlign='center';c.textBaseline='middle';const w=Math.min(500,c.measureText(p.n).width+44);c.fillStyle='#14110fdd';c.fillRect(256-w/2,8,w,80);c.fillStyle='#fff';c.fillText(p.n,256,50,470)})),transparent:true,depthWrite:false,fog:false}));s.scale.set(8,1.5,1);s.position.y=6.4;o.add(s);g.add(o)}
+ const N0=grafo(),R0=RADARES.map((q,i)=>{const m=toM(q),b=N0.near(m.x,m.z),nx=b.uz/b.l,nz=-b.ux/b.l,w=b.g.w+1.2,o=new T.Group(),x=b.qx+nx*w,z=b.qz+nz*w;o.position.set(x,cityH(x,z),z);mesh(new T.CylinderGeometry(.07,.09,4.2,8).translate(0,2.1,0),mats.metal,o,true,true);mesh(new T.BoxGeometry(.7,.55,.5).translate(0,4.3,0),new T.MeshStandardMaterial({color:0xf2c21a,roughness:.5}),o,true,true);g.add(o);return{i,x:b.qx,z:b.qz,w:b.g.w+3,on:0}});
+ const seta=new T.Group(),sm=new T.MeshBasicMaterial({color:0x35e08a,fog:false,depthTest:false,transparent:true});const cone=new T.Mesh(new T.ConeGeometry(.3,.8,4).rotateX(PI/2).scale(1,.4,1),sm);cone.renderOrder=9;seta.add(cone);seta.visible=false;g.add(seta);
+ W.cidade.add(g);return CID={g,P,R:R0,seta,carros:[],rota:null,dest:null,perto:null,ld:0,tr:0}}
+function limpaCidade(){if(!CID)return;for(const c of CID.carros)c.car.dispose();CID.carros=[];CID.g.visible=false;CID.perto=null;const e=$('ent');if(e)e.hidden=true}
+function iniciaCidade(){const C=montaCidade();C.g.visible=true;C.carros=[];const n=mobile?(qual>=3?3:5):8;for(let i=0;i<n;i++){const col=[1,4,6,2,3,5,0][i%7],q={car:new Car((S.car+1+i)%5,col),x:0,z:0,h:0,v:0,vb:7+Math.random()*4,cd:0,par:0,liv:0};nasce(q);C.carros.push(q)}
+ if(!$('ent')){const b=document.createElement('button');b.id='ent';b.className='go';b.hidden=true;b.onclick=ficha;$('hud').append(b);const s=document.createElement('style');s.textContent='#ent{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);padding:0 18px;min-height:54px;max-width:44vw;z-index:3}@media (orientation:portrait){#ent{bottom:250px;max-width:80vw}}#map{pointer-events:auto}';document.head.append(s);$('map').addEventListener('click',()=>{if(R&&R.k==='livre')abrirMapa()})}
+ if(C.dest)C.tr=0;S.lug=S.lug||[];S.radar=S.radar||{}}
+function nasce(q){const N=grafo().N,p=R?R.p:me.g.position;for(let k=0;k<200;k++){const i=Math.random()*N.length|0,n=N[i],s=STREETS[n.si],d=Math.hypot(n.x-p.x,n.z-p.z);if(d<(k<150?50:35)||d>(k<150?170:400)||s.L.length<12||s.n==='Ligação')continue;if(CID.carros.some(o=>o!==q&&Math.hypot(o.x-n.x,o.z-n.z)<18))continue;const dir=n.i<3?1:n.i>s.L.length-4?-1:Math.random()<.5?1:-1,f=s.L[n.i],o=faixa(s.w);q.s=n.si;q.i=n.i;q.d=dir;q.x=f.x-f.tz*dir*o;q.z=f.z+f.tx*dir*o;q.h=Math.atan2(f.tx*dir,f.tz*dir);q.v=q.vb*.6;q.par=0;q.cd=6;return}q.s=0;q.i=2;q.d=1;q.x=STREETS[0].L[2].x;q.z=STREETS[0].L[2].z}
+const faixa=w=>w>8?5.2:w*.44;
+function segue(q){const N=grafo().N,s=STREETS[q.s],fim=q.i+q.d<0||q.i+q.d>=s.L.length,J=N[s.b+q.i].j;if(q.cd>0)q.cd--;if(J.length&&(fim||q.cd<=0&&Math.random()<.22)){const l=[];for(const j of J){const n=N[j],o=STREETS[n.si];for(const d of[-1,1]){const e=n.i+d*4;if(e<0||e>=o.L.length)continue;const a=Math.abs(wrap(Math.atan2(o.L[n.i].tx*d,o.L[n.i].tz*d)-q.h));if(a<2)l.push([n.si,n.i,d])}}if(l.length){[q.s,q.i,q.d]=l[Math.random()*l.length|0];q.i+=q.d;q.cd=10;return}}if(fim)q.d=-q.d;q.i=clamp(q.i+q.d,0,STREETS[q.s].L.length-1)}
+function transito(dt){const C=CID,p=R.p;for(const q of C.carros){if(Math.hypot(q.x-p.x,q.z-p.z)>215)nasce(q);let s=STREETS[q.s],f=s.L[q.i],o=faixa(s.w)+(q.liv>0?1.4:0),X=f.x-f.tz*q.d*o,Z=f.z+f.tx*q.d*o,k=0;while(k++<4&&Math.hypot(X-q.x,Z-q.z)<5.5){segue(q);s=STREETS[q.s];f=s.L[q.i];o=faixa(s.w);X=f.x-f.tz*q.d*o;Z=f.z+f.tx*q.d*o}
+  const e=wrap(Math.atan2(X-q.x,Z-q.z)-q.h),sh=Math.sin(q.h),ch=Math.cos(q.h);let vt=Math.abs(e)>.35?4:q.vb;const ve=(x,z,r)=>{const a=(x-q.x)*sh+(z-q.z)*ch,l=Math.abs((x-q.x)*ch-(z-q.z)*sh);return a>0&&a<5.5+q.v*r&&l<1.7};let bl=false;if(q.liv>0){q.liv-=dt;vt=Math.min(vt,3.5)}else{bl=ve(p.x,p.z,.9);for(const c of C.carros)if(c!==q&&ve(c.x,c.z,.8))bl=true}if(bl){vt=0;q.par+=dt;if(q.par>3){q.liv=4;q.par=0}}else q.par=0;
+  q.v+=clamp(vt-q.v,-9*dt,2.6*dt);const st=clamp(e*2.4,-1.3,1.3)*Math.min(1,q.v/3);q.h+=st*dt;q.x+=Math.sin(q.h)*q.v*dt;q.z+=Math.cos(q.h)*q.v*dt;
+  const dx=p.x-q.x,dz=p.z-q.z,l=Math.hypot(dx,dz),m=R.vk==='car'?2.15:1.5;if(l<m&&l>.01){const g=m-l,nx=dx/l,nz=dz/l;p.x+=nx*g*.7;p.z+=nz*g*.7;q.x-=nx*g*.3;q.z-=nz*g*.3;const vn=(p.vx-Math.sin(q.h)*q.v)*nx+(p.vz-Math.cos(q.h)*q.v)*nz;if(vn<0){p.vx-=nx*vn*1.05;p.vz-=nz*vn*1.05;q.v*=.4;if(vn<-2){thud(clamp(-vn*.08,.2,.8),260,.25);shake=Math.min(.4,-vn*.03)}}}
+  place(q.car,q.x,q.z,q.h);const w=q.v*dt/q.car.c.R;q.car.wheels(clamp(e,-.5,.5),w,w,bl,q.v>.5);q.car.tilt(0,0,dt)}
+ cidadeFrame(dt)}
+function cidadeFrame(dt){const C=CID,p=R.p,v=p.sp*3.6;let a=null;for(const m of C.P)if(Math.hypot(m.x-p.x,m.z-p.z)<7.5)a=m;if(a!==C.perto){C.perto=a;const b=$('ent');b.hidden=!a;if(a){b.textContent=a.n;beep(660,.12,.12,'triangle')}}
+ for(const r of C.R){const d=Math.hypot(r.x-p.x,r.z-p.z);if(d<r.w&&!r.on){r.on=1;const k=Math.round(v),b=S.radar[r.i]||0;if(k>=40){if(k>b){S.radar[r.i]=k;S.money+=k*2;save();msg(`Radar ${k} km/h · recorde · R$ ${k*2}`,'#ffe08a',1.8);beep(990,.2,.2)}else msg(`Radar ${k} km/h · recorde ${b}`,'#f6f1e7',1.4)}}else if(d>r.w+12)r.on=0}
+ BAIRROS.forEach(([n,q],i)=>{if(S.lug.includes(i))return;const m=toM(q);if(Math.hypot(m.x-p.x,m.z-p.z)<150){S.lug.push(i);S.money+=300;save();msg(`${n} · R$ 300`,'#7dff9a',2);beep(780,.3,.2,'triangle')}});
+ C.tr-=dt;if(C.dest){const de=Math.hypot(C.dest.x-p.x,C.dest.z-p.z);if(de<11){msg('Chegou: '+C.dest.n,'#7dff9a',1.6);beep(880,.3,.2,'triangle');C.dest=C.rota=null}else{let r=C.rota;if(r){let b=C.ri,bd=1e9;for(let i=Math.max(0,C.ri-6);i<Math.min(r.length,C.ri+40);i++){const d=Math.hypot(r[i].x-p.x,r[i].z-p.z);if(d<bd){bd=d;b=i}}C.ri=b;if(bd>28)r=null}if(!r&&C.tr<=0){C.rota=caminho(noPerto(p.x,p.z),noPerto(C.dest.x,C.dest.z));C.ri=0;C.tr=1.5;r=C.rota;if(!r){msg('Sem caminho até lá','#ff6a50',1.4);C.dest=null}}}}
+ const s=C.seta;s.visible=!!(C.dest&&C.rota);if(s.visible){const r=C.rota,t=r[Math.min(r.length-1,C.ri+6)];s.position.set(p.x,cityH(p.x,p.z)+(R.vk==='car'?2.5:2.7),p.z);s.rotation.y=Math.atan2(t.x-p.x,t.z-p.z);let d=0;for(let i=C.ri;i+1<r.length;i++)d+=Math.hypot(r[i+1].x-r[i].x,r[i+1].z-r[i].z);C.ld=d}}
+const hexa=c=>'#'+c.toString(16).padStart(6,'0');
+function hudCidade(c,sx,sy){const C=CID;if(!C)return;if(C.dest&&C.rota){c.beginPath();for(let i=C.ri;i<C.rota.length;i++)c.lineTo(sx(C.rota[i].x),sy(C.rota[i].z));c.lineWidth=7;c.strokeStyle='#35e08a';c.stroke();txt('top',`<small>${R.q.rua}</small><small>${C.dest.n} · ${C.ld>950?(C.ld/1000).toFixed(1).replace('.',',')+' km':Math.round(C.ld/10)*10+' m'}</small>`)}
+ for(const m of C.P){const x=clamp(sx(m.x),8,200),y=clamp(sy(m.z),8,200);if(Math.hypot(m.x-R.p.x,m.z-R.p.z)>420)continue;c.beginPath();c.arc(x,y,7,0,7);c.fillStyle=hexa(m.c);c.fill();c.lineWidth=2;c.strokeStyle='#14110f';c.stroke()}
+ c.fillStyle='#8fb7ff';for(const q of C.carros)c.fillRect(sx(q.x)-3,sy(q.z)-3,6,6)}
+function ficha(){const a=CID&&CID.perto;if(!a||G0.state!=='race')return;G0.state='pause';const rk=a.t==='rua'?'r_'+ROUTES[a.i].id+'_'+S.veh:a.t==='drift'?'drift':'',b=rk&&S.best[rk];if(a.t==='drag'){const n=RIVALS.findIndex((r,i)=>!S.beat.includes(i));S.riv=n<0?0:n}
+ ov(`<h2>${a.n}</h2><p>${a.d}${a.t==='drag'?'. Rival: '+RIVALS[S.riv].n:''}</p>${b?`<p>Seu recorde: ${a.t==='rua'?mmss(b):fmt(b)+' pontos'}</p>`:''}${opts('df',DFS,S.dif)}<div class="row"><button class="sec" id="bk">Agora não</button><button class="go" id="st">Começar</button></div>`);bind('df',v=>S.dif=v);$('bk').onclick=resume;$('st').onclick=()=>{save();const p=R.p;VOLTA={x:p.x,z:p.z,h:p.h};if(a.t==='rua'){S.rota=a.i;startStreet()}else if(a.t==='drift'){S.pista=a.i;startDrift(false)}else startDrag()}}
+const sair=()=>VOLTA?voltar():menu();
+function voltar(){const v=VOLTA;VOLTA=null;startLivre(v)}
+const nomeSair=()=>VOLTA?'Voltar à cidade':'Garagem';
+function pausaCidade(){const l=R.k==='livre';if(!l&&!VOLTA)return;const b=document.createElement('button');b.className='sec';b.textContent=l?'Mapa':'Voltar à cidade';b.onclick=l?()=>{G0.state='race';abrirMapa()}:voltar;$('a').after(b)}
+function abrirMapa(){if(!R||R.k!=='livre'||G0.state!=='race')return;G0.state='pause';const C=CID,p=R.p,W0=1000,x0=-680,y0=-820,k=W0/1920;
+ ov(`<style>.box{max-width:860px}#mw{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}#mp{width:min(100%,calc(100vh - 68px));aspect-ratio:1;border-radius:4px;background:#26211d;flex:none}#ml{flex:1;min-width:190px;display:grid;gap:8px}#ml .op{min-height:42px}</style><div id="mw"><canvas id="mp" width="${W0}" height="${W0}"></canvas><div id="ml"><h2>Mapa</h2><p>Toque num ponto ou escolha o lugar. O GPS mostra o caminho.</p><div class="row" style="flex-wrap:wrap;display:grid;grid-template-columns:1fr 1fr" id="lg">${BAIRROS.map((b,i)=>`<button class="op" data-v="${i}">${b[0]}</button>`).join('')}</div><button class="go" id="bk">Continuar</button><button class="sec" id="lr">Limpar rota</button></div></div>`);
+ const c=$('mp').getContext('2d'),X=x=>(760-x/PX-x0)*k,Y=z=>(418-z/PX-y0)*k;
+ const des=()=>{c.clearRect(0,0,W0,W0);c.lineJoin=c.lineCap='round';c.fillStyle='#2f6f86';for(const l of LAGOS){c.beginPath();l.forEach(q=>c.lineTo((q[0]-x0)*k,(q[1]-y0)*k));c.fill()}for(const s of STREETS){c.beginPath();s.L.forEach(q=>c.lineTo(X(q.x),Y(q.z)));c.lineWidth=s.w>8?9:s.w>6?7:4;c.strokeStyle=s.n.startsWith('Mavsa')||s.n==='Acesso ao Mavsa'?'#d8c08a':'#cfc7ba';c.stroke()}
+  if(C.dest&&C.rota){c.beginPath();for(let i=C.ri;i<C.rota.length;i++)c.lineTo(X(C.rota[i].x),Y(C.rota[i].z));c.lineWidth=10;c.strokeStyle='#35e08a';c.stroke()}
+  for(const r of C.R){c.fillStyle='#f2c21a';c.fillRect(X(r.x)-7,Y(r.z)-7,14,14)}for(const m of C.P){c.beginPath();c.arc(X(m.x),Y(m.z),13,0,7);c.fillStyle=hexa(m.c);c.fill();c.lineWidth=3;c.strokeStyle='#14110f';c.stroke()}
+  c.font='800 34px "Barlow Condensed",Arial';c.textAlign='center';for(const[n,q]of BAIRROS){const x=(q[0]-x0+(n==='Jardim Alvorada'?-110:n==='Vila Cruzeiro'?150:0))*k,y=(q[1]-y0+(n==='Jardim Alvorada'?-130:n==='Vila Cruzeiro'?-120:0))*k;c.lineWidth=8;c.strokeStyle='#14110f';c.strokeText(n,x,y);c.fillStyle='#fff';c.fillText(n,x,y)}
+  const h=p.h,a=X(p.x),b=Y(p.z);c.beginPath();c.moveTo(a-Math.sin(h)*26,b-Math.cos(h)*26);c.lineTo(a+Math.sin(h+.6)*20,b+Math.cos(h+.6)*20);c.lineTo(a+Math.sin(h-.6)*20,b+Math.cos(h-.6)*20);c.closePath();c.fillStyle='#ffb020';c.fill();c.lineWidth=4;c.strokeStyle='#14110f';c.stroke()};
+ const ir=(n,x,z)=>{const m=grafo().N[noPerto(x,z)];C.rota=caminho(noPerto(p.x,p.z),noPerto(x,z));C.ri=0;C.dest=C.rota?{n,x:m.x,z:m.z}:null;des()};des();
+ $('mp').onclick=e=>{const b=$('mp').getBoundingClientRect(),u=(e.clientX-b.left)/b.width*W0,v=(e.clientY-b.top)/b.height*W0;let m=null,d=44;for(const q of C.P){const l=Math.hypot(X(q.x)-u,Y(q.z)-v);if(l<d){d=l;m=q}}if(m)return ir(m.n,m.x,m.z);const w=toM([u/k+x0,v/k+y0]),n=grafo().N[noPerto(w.x,w.z)];ir(STREETS[n.si].n,n.x,n.z)};
+ $('lg').querySelectorAll('.op').forEach(b=>b.onclick=()=>{const q=BAIRROS[+b.dataset.v],m=toM(q[1]);ir(q[0],m.x,m.z)});$('bk').onclick=resume;$('lr').onclick=()=>{C.dest=C.rota=null;des()}}
+addEventListener('keydown',e=>{if(e.repeat||!R||R.k!=='livre')return;if(e.code==='KeyM'){if(G0.state==='race')abrirMapa();else if($('mp'))resume()}if((e.code==='KeyE'||e.code==='Enter')&&G0.state==='race')ficha()});
+window.jogoCid=()=>CID;§
+¤
+3§
+mt=0;acc=0}
+§
+R=null;G0.st§
+function menu(){VOLTA=null;clearRace();§
+¤
+3§
+r.dispose();§
+;spark.clear§
+rivs=[];limpaCidade();HF=null;smoke.clear()§
+¤
+3§
+(pauseMenu);§
+
+const resum§
+$('d').onclick=menu;pausaCidade()}§
+¤
+4§
+class="sec" §
+}
+function b§
+id="b">${nomeSair()}</button><button class="go" id="a">De novo</button></div>`);$('a').onclick=startDrag;$('b').onclick=sair§
+¤
+4§
+s.</p><div class="row"><button class="sec" §
+}
+
+const tc=§
+id="b">${nomeSair()}</button><button class="go" id="a">De novo</button></div>`);$('a').onclick=()=>startDrift(false);$('b').onclick=sair§
+¤
+10§
+class="sec" §
+}
+let VOLTA=§
+id="b">${nomeSair()}</button><button class="go" id="a">De novo</button></div>`);$('a').onclick=startStreet;$('b').onclick=sair§
+¤
+4§
+eturn{i:0,o,§
+d>.01?(x-b.q§
+s:{x:b.qx,z:b.qz,tx:d>.01?(z-b.qz)/d:tx,tz:d>.01?-(x-b.qx)/d:tz,nx:§
+¤
+4§
+rtLivre()}}
+§
+clearRace();§
+function startLivre(at){§
+¤
+4§
+p,b.qx,b.qz,§
+c||S.up[S.ca§
+Math.atan2(tx,tz),T,0);if(at){p.x=at.x;p.z=at.z;p.h=at.h}p.nos=§
+¤
+4§
+e',t:0,p,vk,§
+
+function ro§
+q:T,f:0};G0.state='race';camInit=1;iniciaCidade()}§
+¤
+4§
+.stroke()}
+ §
+,104-Math.co§
+hudCidade(c,sx,sy);const h=p.h;c.beginPath();c.moveTo(104-Math.sin(h)*12§
+¤
+4§
+0045,dt);
+  §
+!==undefined§
+if(R.k==='livre')transito(dt);else if(R.k==='street')for(const r of rivs)if(r.x§
+¤
+4§
+;
+ tip(R.t<6?'§
+':'');
+ if(p§
+Toque no mapa para ligar o GPS§
+¤
+4§
+ivre</h2><p>§
+</p>${opts('§
+Cidade aberta, do Centro ao Mavsa. Entre nas colunas de luz para correr, passe rápido nos radares e toque no mapa para ligar o GPS.§
